@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-03-03",
+  "regionId": "REG-03",
+  "titleKey": "level/LVL-03-03.title",
+  "name": "The Unheard Bridge",
+  "tier": "Hard",
+  "type": "Finale",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 60,
+    "expectedMinutes": 18,
+    "teachingKey": "teach/coda_perch_bridge_duet"
+  },
+  "panels": 3,
+  "objects": [
+    {
+      "instanceId": "GG-W",
+      "objectId": "OBJ-021",
+      "pos": [
+        10.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "GG-E",
+      "objectId": "OBJ-021",
+      "pos": [
+        18.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "CC-W",
+      "objectId": "OBJ-019",
+      "pos": [
+        12.0,
+        3.0
+      ],
+      "verb": "Pulse",
+      "affinity": "Heart"
+    },
+    {
+      "instanceId": "LS-1",
+      "objectId": "OBJ-015",
+      "pos": [
+        18.0,
+        3.0
+      ],
+      "verb": "Resonance",
+      "affinity": "Heart"
+    },
+    {
+      "instanceId": "CC-E",
+      "objectId": "OBJ-019",
+      "pos": [
+        24.0,
+        3.0
+      ],
+      "verb": "Pulse",
+      "affinity": "Heart"
+    },
+    {
+      "instanceId": "CP-1",
+      "objectId": "OBJ-029",
+      "pos": [
+        14.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "SENA",
+      "objectId": "OBJ-003",
+      "pos": [
+        26.5,
+        0.0
+      ],
+      "role": "npc-sena"
+    },
+    {
+      "instanceId": "DARO",
+      "objectId": "OBJ-003",
+      "pos": [
+        27.2,
+        0.0
+      ],
+      "role": "npc-daro"
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        16.0,
+        3.6
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        22.0,
+        4.2
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        28.5,
+        0.0
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "CP-1",
+      "pos": [
+        14.0,
+        0.0
+      ],
+      "covers": [
+        "GG-W",
+        "GG-E"
+      ]
+    },
+    {
+      "padId": "P-W",
+      "pos": [
+        12.0,
+        0.0
+      ],
+      "covers": [
+        "CC-W"
+      ]
+    },
+    {
+      "padId": "P-S",
+      "pos": [
+        18.0,
+        0.0
+      ],
+      "covers": [
+        "LS-1"
+      ]
+    },
+    {
+      "padId": "P-E",
+      "pos": [
+        24.0,
+        0.0
+      ],
+      "covers": [
+        "CC-E"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "GG-W",
+        "GG-E"
+      ],
+      "windowTicks": 200,
+      "links": [
+        "GG-W",
+        "GG-E"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "CC-W",
+        "LS-1",
+        "CC-E"
+      ],
+      "windowTicks": 200,
+      "links": [
+        "CC-W",
+        "LS-1",
+        "CC-E"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      28.5,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-03-03.crown"
+  },
+  "echoMotes": [
+    [
+      2.0,
+      0.6
+    ],
+    [
+      17.0,
+      0.6
+    ],
+    [
+      27.5,
+      0.6
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-BRASS"
+      },
+      "padId": "CP-1",
+      "targetInstanceId": "GG-W",
+      "action": "coda-perch-bloom",
+      "holdTicks": 10,
+      "alsoTargets": [
+        "GG-E"
+      ]
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-VELVET"
+      },
+      "padId": "P-W",
+      "targetInstanceId": "CC-W",
+      "action": "pulse",
+      "holdTicks": 1
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-VELVET"
+      },
+      "padId": "P-S",
+      "targetInstanceId": "LS-1",
+      "action": "resonance",
+      "holdTicks": 12
+    },
+    {
+      "step": 4,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-VELVET"
+      },
+      "padId": "P-E",
+      "targetInstanceId": "CC-E",
+      "action": "pulse",
+      "holdTicks": 1
+    }
+  ],
+  "hints": {
+    "nudge": "Let Coda hold the piano on the perch so both ghost gears turn at once.",
+    "point": "Assign the Brass Chime Piano to Coda's slot, interact at CP-1, then play the Velvet Reed Drum at P-W and P-E and the Violin at P-S.",
+    "plan": "1. At CP-1, interact so Coda plays the Brass Chime Piano at the perch; both Ghost Gears turn and the bridge latches. 2. From P-W, tap Pulse at the west Courage Chime. 3. From P-S, hold Resonance on the Listening Shell. 4. From P-E, tap Pulse at the east Courage Chime within 10.0 s. 5. Interact with Sena and Daro at the Arbor, then reach the Crown."
+  },
+  "storyBeatIds": [
+    "STB-038",
+    "STB-039",
+    "STB-040",
+    "STB-041"
+  ],
+  "musicId": "MUS-005",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 60,
+    "voiceId": "VOICE-03",
+    "unlocksOnClear": [],
+    "tuneTierAvailable": 3
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Brass Chime Piano (Coda slot)",
+    "Velvet Reed Membrane Drum",
+    "Velvet Reed Bow Violin"
+  ],
+  "codaPerch": {
+    "instanceId": "CP-1",
+    "pos": [
+      14.0,
+      0.0
+    ],
+    "anchor": [
+      14.0,
+      1.0
+    ],
+    "mode": "radial",
+    "radius": 6.5,
+    "covers": [
+      "GG-W",
+      "GG-E"
+    ]
+  }
+}

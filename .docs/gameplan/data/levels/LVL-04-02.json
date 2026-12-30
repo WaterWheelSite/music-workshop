@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-04-02",
+  "regionId": "REG-04",
+  "titleKey": "level/LVL-04-02.title",
+  "name": "The Last Score",
+  "tier": "Expert",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 50,
+    "expectedMinutes": 20,
+    "teachingKey": "teach/four_signature_grand_ensemble"
+  },
+  "panels": 3,
+  "objects": [
+    {
+      "instanceId": "SB-1",
+      "objectId": "OBJ-007",
+      "pos": [
+        10.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "KS-1",
+      "objectId": "OBJ-023",
+      "pos": [
+        14.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Heart"
+    },
+    {
+      "instanceId": "CP-1",
+      "objectId": "OBJ-029",
+      "pos": [
+        11.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "MB-1",
+      "objectId": "OBJ-014",
+      "pos": [
+        24.0,
+        0.0
+      ],
+      "verb": "Resonance",
+      "affinity": "Memory"
+    },
+    {
+      "instanceId": "GG-1",
+      "objectId": "OBJ-021",
+      "pos": [
+        30.0,
+        2.0
+      ],
+      "verb": "Pulse",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "SB-2",
+      "objectId": "OBJ-007",
+      "pos": [
+        38.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "MB-2",
+      "objectId": "OBJ-014",
+      "pos": [
+        44.0,
+        0.0
+      ],
+      "verb": "Resonance",
+      "affinity": "Memory"
+    },
+    {
+      "instanceId": "GG-2",
+      "objectId": "OBJ-021",
+      "pos": [
+        50.0,
+        2.0
+      ],
+      "verb": "Pulse",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "KS-2",
+      "objectId": "OBJ-023",
+      "pos": [
+        52.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Heart"
+    },
+    {
+      "instanceId": "CP-2",
+      "objectId": "OBJ-029",
+      "pos": [
+        48.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        16.0,
+        3.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        34.0,
+        3.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S3",
+      "objectId": "OBJ-005",
+      "pos": [
+        54.0,
+        3.8
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        56.0,
+        0.0
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-F1",
+      "pos": [
+        5.5,
+        0.0
+      ],
+      "covers": [
+        "SB-1"
+      ]
+    },
+    {
+      "padId": "CP-1",
+      "pos": [
+        11.0,
+        0.0
+      ],
+      "covers": [
+        "KS-1"
+      ]
+    },
+    {
+      "padId": "P-MB1",
+      "pos": [
+        20.0,
+        0.0
+      ],
+      "covers": [
+        "MB-1"
+      ]
+    },
+    {
+      "padId": "P-G1",
+      "pos": [
+        28.0,
+        0.0
+      ],
+      "covers": [
+        "GG-1"
+      ]
+    },
+    {
+      "padId": "P-F2",
+      "pos": [
+        34.0,
+        0.0
+      ],
+      "covers": [
+        "SB-2"
+      ]
+    },
+    {
+      "padId": "P-MB2",
+      "pos": [
+        40.0,
+        0.0
+      ],
+      "covers": [
+        "MB-2"
+      ]
+    },
+    {
+      "padId": "CP-2",
+      "pos": [
+        48.0,
+        0.0
+      ],
+      "covers": [
+        "KS-2"
+      ]
+    },
+    {
+      "padId": "P-G2",
+      "pos": [
+        48.0,
+        0.0
+      ],
+      "covers": [
+        "GG-2"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "SB-1",
+        "KS-1"
+      ],
+      "windowTicks": 200,
+      "links": [
+        "SB-1",
+        "KS-1"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "MB-1",
+        "GG-1"
+      ],
+      "windowTicks": 200,
+      "links": [
+        "MB-1",
+        "GG-1"
+      ]
+    },
+    {
+      "sealId": "S3",
+      "instanceId": "SEAL-S3",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "SB-2",
+        "MB-2",
+        "GG-2",
+        "KS-2"
+      ],
+      "windowTicks": 240,
+      "links": [
+        "SB-2",
+        "MB-2",
+        "GG-2",
+        "KS-2"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      56.0,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-04-02.crown"
+  },
+  "echoMotes": [
+    [
+      3.0,
+      0.6
+    ],
+    [
+      33.0,
+      0.6
+    ],
+    [
+      53.0,
+      0.6
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-BELLOWS",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-F1",
+      "targetInstanceId": "SB-1",
+      "action": "gust",
+      "holdTicks": 14
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-VELVET"
+      },
+      "padId": "CP-1",
+      "targetInstanceId": "KS-1",
+      "action": "coda-perch-bloom",
+      "holdTicks": 10
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-MB1",
+      "targetInstanceId": "MB-1",
+      "action": "resonance",
+      "holdTicks": 12
+    },
+    {
+      "step": 4,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-G1",
+      "targetInstanceId": "GG-1",
+      "action": "pulse",
+      "holdTicks": 1
+    },
+    {
+      "step": 5,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-BELLOWS",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-F2",
+      "targetInstanceId": "SB-2",
+      "action": "gust",
+      "holdTicks": 14
+    },
+    {
+      "step": 6,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-MB2",
+      "targetInstanceId": "MB-2",
+      "action": "resonance",
+      "holdTicks": 12
+    },
+    {
+      "step": 7,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-VELVET"
+      },
+      "padId": "CP-2",
+      "targetInstanceId": "KS-2",
+      "action": "coda-perch-bloom",
+      "holdTicks": 10
+    },
+    {
+      "step": 8,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-G2",
+      "targetInstanceId": "GG-2",
+      "action": "pulse",
+      "holdTicks": 1
+    }
+  ],
+  "hints": {
+    "nudge": "You need four voices. Coda can hold the Piano's Heart bloom while you carry the Flute, Violin and Drum.",
+    "point": "Equip the Whistlewood Flute, Lumen Quartz Violin and Brass Drum on Melody and the Velvet Reed Chime Piano on Coda; use CP-1 and CP-2 for the keepsakes.",
+    "plan": "1. From P-F1, wake Sleepbell 1. 2. At CP-1, let Coda Bloom Keepsake 1. 3. From P-MB1, reveal Memory Bridge 1 with the Quartz Violin. 4. From P-G1, ring Ghost Gear 1 with the Brass Drum. 5. From P-F2, wake Sleepbell 2. 6. From P-MB2, reveal Memory Bridge 2. 7. At CP-2, let Coda Bloom Keepsake 2. 8. From P-G2, ring Ghost Gear 2. 9. Reach the Crown."
+  },
+  "storyBeatIds": [
+    "STB-045",
+    "STB-046",
+    "STB-047",
+    "STB-048",
+    "STB-049"
+  ],
+  "musicId": "MUS-006",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": "VOICE-04",
+    "unlocksOnClear": [
+      "LVL-X-06"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Whistlewood Bellows Flute",
+    "Lumen Quartz Bow Violin",
+    "Brass Membrane Drum (Melody)",
+    "Velvet Reed Chime Piano (Coda slot)"
+  ],
+  "codaPerch": [
+    {
+      "instanceId": "CP-1",
+      "pos": [
+        11.0,
+        0.0
+      ],
+      "anchor": [
+        11.0,
+        1.0
+      ],
+      "mode": "radial",
+      "radius": 6.5,
+      "covers": [
+        "KS-1"
+      ]
+    },
+    {
+      "instanceId": "CP-2",
+      "pos": [
+        48.0,
+        0.0
+      ],
+      "anchor": [
+        48.0,
+        1.0
+      ],
+      "mode": "radial",
+      "radius": 6.5,
+      "covers": [
+        "KS-2"
+      ]
+    }
+  ]
+}

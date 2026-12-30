@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-01-01",
+  "regionId": "REG-01",
+  "titleKey": "level/LVL-01-01.title",
+  "name": "The Unlocked Door",
+  "tier": "Tutorial",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 90,
+    "expectedMinutes": 7,
+    "teachingKey": "teach/gust_verdant_sleepbell"
+  },
+  "panels": 1,
+  "objects": [
+    {
+      "instanceId": "SB-A",
+      "objectId": "OBJ-007",
+      "pos": [
+        7.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant",
+      "links": [
+        "GATE-1"
+      ]
+    },
+    {
+      "instanceId": "SB-B",
+      "objectId": "OBJ-007",
+      "pos": [
+        9.5,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant",
+      "links": [
+        "GATE-1"
+      ]
+    },
+    {
+      "instanceId": "PLAQUE-1",
+      "objectId": "OBJ-003",
+      "pos": [
+        4.5,
+        1.8
+      ]
+    },
+    {
+      "instanceId": "GATE-1",
+      "objectId": "OBJ-027",
+      "pos": [
+        11.5,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "BLOOM-1",
+      "objectId": "OBJ-024",
+      "pos": [
+        5.5,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        11.5,
+        2.4
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        14.0,
+        0.0
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-A",
+      "pos": [
+        2.4,
+        0.0
+      ],
+      "covers": [
+        "SB-A"
+      ]
+    },
+    {
+      "padId": "P-B",
+      "pos": [
+        5.0,
+        0.0
+      ],
+      "covers": [
+        "SB-B"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "direct",
+      "links": [
+        "SB-A",
+        "SB-B"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      14.0,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-01-01.crown"
+  },
+  "echoMotes": [
+    [
+      0.5,
+      0.6
+    ],
+    [
+      7.0,
+      1.0
+    ],
+    [
+      9.5,
+      1.0
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-REED",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-A",
+      "targetInstanceId": "SB-A",
+      "action": "gust",
+      "holdTicks": 14
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-REED",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-B",
+      "targetInstanceId": "SB-B",
+      "action": "gust",
+      "holdTicks": 14
+    }
+  ],
+  "hints": {
+    "nudge": "Wake both sleepy flowers with your flute.",
+    "point": "Stand on the lit pad in front of each closed Sleepbell and hold Play.",
+    "plan": "1. Play the Whistlewood Reed Flute at Sleepbell A from P-A. 2. Play it at Sleepbell B from P-B. 3. Walk through the opened gate to the Crown."
+  },
+  "storyBeatIds": [
+    "STB-004",
+    "STB-005",
+    "STB-006"
+  ],
+  "musicId": "MUS-003",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": null,
+    "unlocksOnClear": []
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Whistlewood Reed Flute"
+  ]
+}

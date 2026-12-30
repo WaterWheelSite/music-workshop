@@ -1,0 +1,692 @@
+# Asset, animation and audio specification data for Music Workshop.
+# Single source for asset-engine.md, data/asset-register.csv and animation-audio.md.
+# All values are ASM design specs unless noted.
+
+GAME_TITLE = "Music Workshop - The Symphony of a Silent World"
+STYLE_ADJ = "handcrafted, tactile, warm, clockwork, storybook"
+PALETTE_CORE = "ink #13202B, parchment #F4E6CC, teal #2A8C82, brass #D9A441, coral #E07A5F, plum #6B4A8C, moss #6F8F4E"
+LOOK_25D = ("2.5D soft-depth UI rule: 2D art (not a 3D render), fixed top-left 45 degree light, lit top-left highlight, "
+            "shaded bottom-right, bevel per elevation, 3-4 layered depth (soft drop shadow, body gradient, highlight, optional rim), "
+            "3-stop gradient, 4 px ink #13202B outline, rounded joins, subtle paper grain")
+AVOID_VISUAL = ("text, lettering, gibberish glyphs, watermark, signature, logo, existing IP characters, photorealism, "
+                "gore, weapons, harsh horror imagery, gambling imagery, cropped subject, extra limbs, duplicate objects, "
+                "off-palette neon, jpeg artifacts, blur")
+
+# ---------------- Environment layers ----------------
+REGION_ENV = [
+    {
+        "code": "01", "name": "Lullaby Lane",
+        "palette": "mint #A8D5BA, peach #F4B88A, buttercream #F7E3A1, wood #C9923B, rose #E07A5F",
+        "motifs": "paper hills, crooked cottages, a Maypole with ribbons, kites, sleeping bellflowers, festival lanterns",
+        "still": "desaturated grey-mint light, drooping kites, unlit lanterns, closed petals, slack ribbons, dusty roofs",
+        "breathing": "warm peach-gold light, airborne kites, lit lanterns, open petals, looping ribbons, bread-oven smoke, small finch shapes",
+        "layers": {
+            "FAR": "far rolling paper hills, a slim clock tower on the horizon, soft layered clouds, tiny distant kites",
+            "MID": "the village rooftops, the Maypole square with ribbons, a bakery chimney, strings of lanterns between roofs",
+            "NEAR": "meadow ground, wooden fences, the low festival stage, lamp posts, bellflowers and tall grass at the play plane",
+            "FG": "overhanging blossom branch, drifting petals, a few tall grass blades only along the bottom 15 percent of the frame with alpha",
+        },
+    },
+    {
+        "code": "02", "name": "Anvil Heights",
+        "palette": "slate #5E7686, ember #E07A3F, gold #D9A441, iron #2E3E4A, cream #EADFCB",
+        "motifs": "terraced forge town, Heartlift tower, brass pipes, bell arch, anvils, hanging chains, ghost scaffolds",
+        "still": "cold blue-grey light, stalled lift wheel, cold dark forge, faint blue ghost-bridge outlines, dim windows, still air",
+        "breathing": "orange forge glow, steam curls, turning lift wheel, solid warm-lit scaffolds, swinging bell ropes, embers drifting upward",
+        "layers": {
+            "FAR": "snowy mountain peaks, a tall distant Heartlift tower with a great wheel, cold layered clouds",
+            "MID": "terraced forge town on cliffs, brass pipes and chimneys, the Heartlift tower and hanging bell ropes, warm or cold windows",
+            "NEAR": "ore tracks, anvils, the low bell arch, stone retaining walls, steps and rails at the play plane",
+            "FG": "hanging chains, a few drifting ember sparks, dark ledge rock along the bottom 15 percent of the frame with alpha",
+        },
+    },
+    {
+        "code": "03", "name": "Twofold Reach",
+        "palette": "teal #2A8C82, plum #6B4A8C, mist #C9C6D9, rose-gold #D9A28A, deep pine #244B45",
+        "motifs": "twin tuning-fork towers, gorge, rope-and-brass bridge, hanging lanterns, sound-wave banners, finch nests",
+        "still": "grey-violet mist, a broken bridge gap in the centre, dark towers, no light pulses, still banners, empty lamp hooks",
+        "breathing": "teal and plum glowing mist, a whole bridge, two light pulses meeting between tower tips, lit lanterns, waving banners, finches crossing, roses climbing cables",
+        "layers": {
+            "FAR": "cliff silhouettes, waterfall mist, a pale moon, layers of violet fog, distant pine ridges",
+            "MID": "the west tower on the left and the east tower on the right, tall tuning-fork shaped roofs, hanging lanterns, bridge cables",
+            "NEAR": "the bridge span and landing banks, pines and lamp posts, wooden platforms at the play plane, finch nest bracket",
+            "FG": "hanging vines, soft fog wisps, dark leaf silhouettes along the bottom 15 percent of the frame with alpha",
+        },
+    },
+    {
+        "code": "04", "name": "The Quiet Spire",
+        "palette": "indigo #27305C, ivory #EFE6D2, aurora teal #7FE3D4, violet #9B7EDE, gold #E0B354",
+        "motifs": "spiral observatory, giant dormant organ pipes, brass rings, star maps, listening stairs, aurora skylight, memory lanterns",
+        "still": "monochrome indigo light, grey dormant pipes, dim stars, closed skylight, motionless dust, silent balcony",
+        "breathing": "aurora ribbons in teal, violet and gold, glowing pipes, constellation lines, warm console light, open skylight, drifting star dust and floating pages",
+        "layers": {
+            "FAR": "deep night sky, soft cloud sea, far valley lights, a ribbon of aurora across the top third",
+            "MID": "the spiral Spire tower wrapped in brass rings, giant organ-like pipes rising behind the balconies, star-map discs",
+            "NEAR": "listening stairs, balcony railings, the warm console and memory lanterns at the play plane",
+            "FG": "drifting star dust, thin arc strings, a translucent curtain edge only along the bottom 15 percent of the frame with alpha",
+        },
+    },
+]
+
+WORKSHOP_ENV = [
+    ("AST-ENV-WKS-FAR", "Workshop back wall and round window", "back wall of a clockwork workshop, large round window with soft sky, shelves of dormant instrument parts, hanging blueprints, warm top-left lamp light"),
+    ("AST-ENV-WKS-MID", "Workshop workbench and floor", "central wooden workbench with brass tools, a cushioned stool, tool wall, plank floor, stairs to a side loft, warm lamp pools"),
+    ("AST-ENV-WKS-NEAR", "Workshop foreground posts and lamp", "two foreground timber posts, a hanging brass lamp, side shelves with jars and clockwork parts, soft depth and frame edges"),
+    ("AST-ENV-WKS-FG", "Workshop foreground dust and tool silhouettes", "subtle hanging tool silhouettes and floating dust motes with alpha, kept only along the bottom and edges so gameplay is never covered"),
+    ("AST-ENV-WKS-R1", "Restoration overlay - Window Garden", "restored window garden with small bellflowers, trailing vines and warm string lights in Lullaby Lane mint, peach and buttercream"),
+    ("AST-ENV-WKS-R2", "Restoration overlay - Forge Hearth", "restored small forge hearth on the left wall, glowing embers, brass tool rack and a hanging wind-up mobile in Anvil Heights slate and ember tones"),
+    ("AST-ENV-WKS-R3", "Restoration overlay - Map Bridge", "restored map-table bridge model joining two halves, a letter shelf with four cubbies and a finch nest in Twofold Reach teal and plum"),
+    ("AST-ENV-WKS-END-A", "Restoration overlay - Golden Skylight", "circular skylight opened to a warm golden loop of light and a tiny concert-hall glow, Maestro's Cadence ending overlay"),
+    ("AST-ENV-WKS-END-B", "Restoration overlay - Open Aurora", "circular skylight opened to teal-gold aurora ribbons with four village streamer strings and an open bandstand glow, Open Symphony ending overlay"),
+    ("AST-ENV-COS-01", "Cosmetic - Lantern Garland", "string of nine small parchment-and-brass lanterns draped across the workshop ceiling, purely decorative"),
+    ("AST-ENV-COS-02", "Cosmetic - Woven Echo Rug", "teal and gold woven floor rug with concentric sound-wave pattern and two floor cushions beside the bench, purely decorative"),
+    ("AST-ENV-COS-03", "Cosmetic - Blueprint Wall", "cluster of four parchment blueprint sheets with animated-ink style instrument sketches pinned on the workshop wall, purely decorative, no readable text"),
+    ("AST-ENV-COS-04", "Cosmetic - Window Garden Planter", "window sill planter with sleeping bellflowers and trailing vines in terracotta and teal, purely decorative"),
+    ("AST-ENV-COS-05", "Cosmetic - Music Box Shelf", "small wooden shelf with three tiny brass music boxes and a glass dome, purely decorative"),
+    ("AST-ENV-COS-06", "Cosmetic - Aurora Skylight Prism", "small brass prism hanging under the round skylight casting soft teal-gold aurora bands, purely decorative"),
+]
+
+# ---------------- Characters ----------------
+CHARACTERS = [
+    ("01", "Melody", "protagonist, little clockwork inventor, 1.05 u tall, 14000 tris, 24-bone rig",
+     "small clockwork girl with a round teal-enamel head, two side curls, big glass eyes, brass joints, keyhole chest plate, red thread scarf, wind-up key on her back and a small tool satchel; silhouette: round head, key, scarf"),
+    ("02", "Coda", "clockwork songbird companion, 0.35 u tall, 4000 tris, 12-bone rig",
+     "palm-sized teal clockwork bird with mismatched crystal wing feathers, brass beak, tiny tuning fork carried in one foot and a flute-key tail; silhouette: round body, swept wing, fork tail"),
+    ("03", "Aurel Vox", "grandfather, inventor echo, 1.8 u tall, 12000 tris, 22-bone rig",
+     "tall stooped gentle inventor with brass spectacles, ink-stained long coat, round eyes like Melody's and the same wind-up key; echo form rendered in soft golden semi-transparent bands of light"),
+    ("04", "Mara Bellweather", "Hush-Hollow festival baker, 1.62 u tall, 14000 tris, 22-bone rig",
+     "round warm baker woman with flour-dusted apron, rolled sleeves, braided copper hair in a bun, lantern pin on her collar; silhouette: wide skirt, round shoulders, bun"),
+    ("05", "Tobin", "Hush-Hollow child, 1.15 u tall, 10000 tris, 20-bone rig",
+     "short eight-year-old boy with an oversized red scarf, patched shorts, messy hair and a leaf-tailed kite often floating above him; silhouette: scarf wings and tall kite"),
+    ("06", "Orin", "Anvil Heights forge apprentice, 1.5 u tall, 14000 tris, 24-bone rig",
+     "fourteen-year-old apprentice with soot-smudged brass goggles, oversized leather gloves, patched bronze apron and a hammer-bell at his belt; silhouette: goggles, big gloves, bell"),
+    ("07", "Brindle", "Cragspine mountain goat, 1.2 u at shoulder, 8000 tris, 20-bone rig",
+     "fluffy cream mountain goat with curved horns wrapped in blue thread, brass bell collar and thick dark hooves; silhouette: cloud body, tall horns, bell"),
+    ("08", "Sena", "Twofold Reach west tower keeper, 1.75 u tall, 15000 tris, 24-bone rig",
+     "tall direct woman in a teal lantern-keeper coat, long scarf shaped like a sound wave, brass ear-cuffs and a tall lantern; silhouette: long scarf and tall lantern"),
+    ("09", "Daro", "Twofold Reach east tower signal keeper, 1.8 u tall, 15000 tris, 24-bone rig",
+     "broad proud man in a plum signal coat, big ear-trumpet hat, mirrored brass signal flags and polished boots; silhouette: wide hat, flag pole, coat"),
+    ("10", "Twin Finches", "two small bridge birds, pair 0.22 u each, 2000 tris each, 8-bone rig each",
+     "two small round finches, one teal-breasted and one plum-backed, oversized tail feathers, tiny brass leg bands, a nest of red thread; silhouette: two round birds with tall tails"),
+]
+
+# ---------------- Instrument kit ----------------
+INSTRUMENTS = [
+    ("AST-INS-BODY-FLUTE", "Breeze Flute body", "body", 3200, "a hollow Breeze Flute body with a curved wooden-silver tube, flared bell, embossed spiral wind motif, three key pads and a small brass cradle for a core"),
+    ("AST-INS-BODY-VIOLIN", "Resonance Violin body", "body", 4800, "a rounded Resonance Violin body with a carved teal-and-brass frame, four strings, scroll shaped like a tuning fork and a side cradle for a core mechanism"),
+    ("AST-INS-BODY-DRUM", "Heartbeat Drum body", "body", 4200, "a round Heartbeat Drum body on a brass cradle, cream drumhead with a pulsing heartbeat ring, tension ropes and a top socket for a core"),
+    ("AST-INS-BODY-PIANO", "Memory Piano body", "body", 5200, "a small upright Memory Piano body with pale crystal keys, brass frame, open soundboard with glowing slots and a top cradle for a core"),
+    ("AST-INS-CORE-REED", "Reed Core", "core", 700, "a balanced reed box core with a single warm wooden tongue and three small holes, fits the Flute socket"),
+    ("AST-INS-CORE-BELLOWS", "Bellows Core", "core", 1200, "a wide accordion bellows core with brass ribs and a small crank, fits the Flute socket"),
+    ("AST-INS-CORE-OCARINA", "Ocarina Core", "core", 900, "a slender ocarina core with a long narrow windway and four finger holes, fits the Flute socket"),
+    ("AST-INS-CORE-CHIME", "Chime Core", "core", 800, "a ring of five small brass chimes around a crystal striker, radial balanced, fits the Piano socket"),
+    ("AST-INS-CORE-ARPEGGIO", "Arpeggio Core", "core", 900, "a fan of three crystal levers and brass hammers, forward-facing, fits the Piano socket"),
+    ("AST-INS-CORE-DULCIMER", "Dulcimer Core", "core", 1000, "a small hammered dulcimer plate on a brass arm that places a floating aura ahead, fits the Piano socket"),
+    ("AST-INS-CORE-MEMBRANE", "Membrane Core", "core", 700, "a taut round membrane on a brass ring with a soft mallet, balanced radial, fits the Drum socket"),
+    ("AST-INS-CORE-HAMMER", "Hammer Core", "core", 1000, "a directional hammer mechanism with a brass head and spring rail, fits the Drum socket"),
+    ("AST-INS-CORE-KETTLE", "Kettle Core", "core", 900, "a wide kettle-drum bowl core with two soft beaters, fits the Drum socket"),
+    ("AST-INS-CORE-BOW", "Bow Core", "core", 600, "a balanced horsehair-and-brass bow mechanism on a sliding rail, fits the Violin socket"),
+    ("AST-INS-CORE-SPINET", "Spinet Core", "core", 900, "a small fan-shaped spinet quill box with three brass keys, fits the Violin socket"),
+    ("AST-INS-CORE-AEOLIAN", "Aeolian Core", "core", 900, "a long narrow aeolian harp bar with fine wind strings and a brass clamp, fits the Violin socket"),
+    ("AST-INS-MAT-WOOD", "Whistlewood trim set", "material", 500, "a trim set of living Whistlewood: warm honey grain, small leaf inlays, soft moss-green felt and brass pins, Verdant affinity cues"),
+    ("AST-INS-MAT-QUARTZ", "Lumen Quartz trim set", "material", 500, "a trim set of pale Lumen Quartz: blue-white glowing seams, faceted crystal clasp and silver-brass edging, Memory affinity cues"),
+    ("AST-INS-MAT-BRASS", "Brass trim set", "material", 500, "a trim set of warm brushed Brass: riveted plates, exposed small gears, orange-gold glints and iron screws, Clockwork affinity cues"),
+    ("AST-INS-MAT-VELVET", "Velvet Reed trim set", "material", 500, "a trim set of Velvet Reed: deep crimson woven wrap, soft tassels, padded heart-knot clasp and bronze rings, Heart affinity cues"),
+    ("AST-INS-ACC-AMPLIFIER", "Amplifier accent", "accent", 600, "a flared brass horn accent with a small hand crank and ring of rivets, clips to the instrument's accent socket"),
+    ("AST-INS-ACC-SUSTAINER", "Sustainer accent", "accent", 650, "a weighted tuning-ring accent with a hanging brass pendulum and a soft felt pad, clips to the accent socket"),
+    ("AST-INS-ACC-TUNER", "Tuner accent", "accent", 550, "a compact gear-and-dial tuner accent with a tiny crystal needle and knurled brass knob, clips to the accent socket"),
+    ("AST-INS-ACC-FOCUSER", "Focuser accent", "accent", 600, "a narrow conical focuser ring with a dark iris and three brass fins, clips to the accent socket"),
+    ("AST-INS-STAND", "Instrument Stand", "prop", 1500, "a rotating brass-and-wood workshop instrument stand with a cushioned base, small measurement marks and a soft top light"),
+]
+
+# ---------------- World objects (OBJ-003..OBJ-029) ----------------
+OBJECTS = [
+    (3, "Sound Signature Plaque", "neutral plaque", "standalone brass-and-parchment plaque on a short post with three empty display slots for Verb, Affinity and pattern tiles, small bell on top"),
+    (4, "Echo Lock", "receiver", "a round brass-and-enamel receiver door with a keyhole-like resonance ring, two small sigil sockets and a soft inner light"),
+    (5, "Chord Seal", "receiver", "a circular wax-and-brass seal medallion with a chord ribbon motif and three petal segments that can fill with light"),
+    (6, "Chord Crown", "goal", "a small ornate brass crown-arch over a doorway or bell, with a central tuning-fork crest and a soft light inside"),
+    (7, "Sleepbell", "Gust + Verdant", "a closed sleeping bellflower bud with soft mint petals, brass stem joints and a curled leaf base that can unfold into a leaf platform"),
+    (8, "Glider Kite", "Gust + Verdant", "a leaf-shaped kite with a wooden cross frame, red thread tail, brass spool and small paper stabilizers, built to ride a vertical rail"),
+    (9, "Pinwheel Winch", "Gust + Clockwork", "a brass pinwheel on a gearbox post with a rope winch, orange-gold blades and a small pawl that clicks when it latches"),
+    (10, "Echo Fog", "Gust + Memory", "a rectangular curtain of soft violet-grey mist held in a brass frame, with faint memory sparkles and a parting seam in the centre"),
+    (11, "Heart Banner", "Gust + Heart", "a long crimson-and-cream silk banner on a brass crossbar, furled at rest, with a heart-knot tassel and wave-stitched hem"),
+    (12, "Seedpod Bridge", "Resonance + Verdant", "a dormant cluster of large green seedpod segments along a gap, with root-like brass tendrils ready to knit into a flat bridge"),
+    (13, "Spectral Scaffold", "Resonance + Clockwork", "a ghostly blue-transparent iron scaffold with riveted beams and three platforms, mostly invisible until resonant"),
+    (14, "Memory Bridge", "Resonance + Memory", "a translucent pale-blue memory bridge with drifting quartz facets and soft constellation edges, hidden until revealed"),
+    (15, "Listening Shell", "Resonance + Heart", "a large spiral conch-shaped brass-and-coral shell on a pedestal, with a glowing inner spiral and small finch-like sound ribbons"),
+    (16, "Hollow Log", "Pulse + Verdant", "a hollow mossy log with flat cut ends and small leaf sprouts, light enough to roll into a bridge over a gap"),
+    (17, "Ore Cube", "Pulse + Clockwork", "a one-and-a-half unit brass-banded ore cube with riveted corners and a green weight stamp, sits solid and heavy"),
+    (18, "Memory Bell", "Pulse + Memory", "a pale-blue glass-and-bronze bell in a simple frame, with quartz clapper and tiny memory motes inside"),
+    (19, "Courage Drum", "Pulse + Heart", "a tall crimson ceremonial drum on a brass tripod, with a heart-knot emblem and soft golden rim glow"),
+    (20, "Garden Bloom", "Bloom + Verdant", "a large closed bud with layered mint-and-peach petals and springy green sepals, ready to unfold into a wide petal platform"),
+    (21, "Ghost Gear", "Bloom + Clockwork", "a ghostly brass gear wheel with a translucent orange-blue rim, visible teeth and a small turning crank shadow"),
+    (22, "Forgotten Place", "Bloom + Memory", "a ghostly gap where a wooden festival stage or stair should be, with floating blueprint-like planks and soft blue memory edges"),
+    (23, "Cherished Keepsake", "Bloom + Heart", "a dusty small pedestal with a covered keepsake object (a glowing music box or locket shape) and a crimson cloth with a heart knot"),
+    (24, "Breath Bloom", "neutral refill", "a small round cream flower with three visible note-shaped seed pods and a soft teal center, puffs when used"),
+    (25, "Echo Mote", "collectible", "a small floating amber-and-teal mote like a glass seed with a tiny music note inside and a soft sparkle halo"),
+    (26, "Pressure Plate", "trigger", "a low brass-bordered stone plate with a gear-cut center and a soft green ready ring, latches down when weighted"),
+    (27, "Resonance Gate", "barrier", "a friendly heavy door made of wood and brass with two tuning-fork handles and a round sigil panel, opens by rolling upward"),
+    (28, "Wave Wall", "opaque terrain", "a tall wall of layered slate and brass with concentric sound-wave carvings and a matte dark face that visibly stops sound ribbons"),
+    (29, "Coda Perch", "companion station", "a small brass-and-wood pedestal with a cushioned ring perch, a tiny music-stand and four small instrument icons carved around the base"),
+]
+
+# ---------------- VFX assets ----------------
+VFX = [
+    ("AST-VFX-001", "Gust ribbon cone", "A 2D flipbook sheet of a soft teal-sky Gust ribbon curling outward in a cone, wide at the far end, 12 frames, transparent background"),
+    ("AST-VFX-002", "Resonance fan beam", "A 2D flipbook sheet of a plum-and-cream Resonance tuning-fork beam and fan with concentric vibration lines, 12 frames, transparent background"),
+    ("AST-VFX-003", "Pulse ring", "A 2D flipbook sheet of a coral-and-gold Pulse ring expanding outward with two inner echo rings, 8 frames, transparent background"),
+    ("AST-VFX-004", "Bloom aura petals", "A 2D flipbook sheet of a moss-green and amber Bloom aura ring with five soft petals opening around it, 12 frames, transparent background"),
+    ("AST-VFX-005", "Dead echo ripple", "A 2D flipbook sheet of a small grey-muted ripple with a tiny crossed sigil shape, 6 frames, transparent background"),
+    ("AST-VFX-006", "Aim arc reticle", "A crisp 2D aim arc and reticle sprite: teal arc with tick marks, small sigil socket, and a soft parchment center dot, transparent background"),
+    ("AST-VFX-007", "Chain spark step 1", "A 2D sprite of a single teal spark diamond and one thin ring, small and calm, transparent background"),
+    ("AST-VFX-008", "Chain spark step 2", "A 2D sprite of twenty amber sparks and a double ring, transparent background"),
+    ("AST-VFX-009", "Chain spark step 3", "A 2D sprite of twenty-eight coral sparks, a triple ring and a short ribbon, transparent background"),
+    ("AST-VFX-010", "Chain star-burst step 4", "A 2D sprite of forty amber, coral and teal sparks around a four-point star with four rings, transparent background"),
+    ("AST-VFX-011", "Seal latch burst", "A 2D flipbook sheet of a wax-gold seal filling with light and a single ring of twelve sparks, 10 frames, transparent background"),
+    ("AST-VFX-012", "Stage confetti petals", "A 2D sprite sheet of twenty-four parchment, teal and brass petal confetti pieces, each a separate small sprite in a grid, transparent background"),
+    ("AST-VFX-013", "Restoration wave", "A 2D flipbook sheet of a broad teal-and-gold light wave rolling across a diorama with tiny leaf and note shapes, 12 frames, transparent background"),
+    ("AST-VFX-014", "Living Voice orb", "A 2D sprite sheet of four small voice orbs: gold, cream, teal-plum and amber, each with a distinct inner motif, transparent background"),
+    ("AST-VFX-015", "Assembly sparks", "A 2D sprite of eight small brass star sparks and a soft snap ring, transparent background"),
+    ("AST-VFX-016", "Breath refill puff", "A 2D flipbook sheet of a cream flower puff and three rising note-shaped motes, 8 frames, transparent background"),
+    ("AST-VFX-017", "Hint spark", "A 2D sprite of a small warm Coda-colored spark and a paper-corner tick, transparent background"),
+    ("AST-VFX-018", "Ambient dust motes", "A 2D tileable sprite sheet of twelve tiny warm dust motes and soft light specks, transparent background"),
+]
+
+# ---------------- Endings ----------------
+ENDINGS = [
+    ("AST-END-001", "Cadence tableau 1 - The valley holds the chord", "amber and gold ending tableau: every valley and hill lit by one perfect sustained chord ribbon, people standing still and listening in warm light"),
+    ("AST-END-002", "Cadence tableau 2 - The Spire concert hall", "amber glowing Quiet Spire turned into a warm concert hall, giant pipes shining, one perfect loop of light above the console"),
+    ("AST-END-003", "Cadence tableau 3 - The workshop keeps playing", "amber workshop at night with a glowing music box loop, Melody and Coda on the bench, a light left on for visitors"),
+    ("AST-END-004", "Open Symphony tableau 1 - Every village answers", "teal-gold ending tableau: four villages each lit in their own colour, answer-ribbons flying between hills, people playing simple instruments together"),
+    ("AST-END-005", "Open Symphony tableau 2 - The open bandstand", "teal-gold Quiet Spire opened as a shared bandstand, aurora overhead, four village streamer strings, villagers and finches gathering"),
+    ("AST-END-006", "Open Symphony tableau 3 - The workshop opens its doors", "teal-gold workshop with open doors, villagers and children building simple instruments at the bench, Melody and Coda welcoming them"),
+]
+
+STORE_GEN = [
+    ("AST-STORE-001", "Main Capsule master", "3840x2160 PNG", "key art master for the Steam main capsule: Melody playing a glowing handmade flute in the foreground, a wave of sound ribbons waking a paper-storybook valley behind her, Coda flying at her shoulder, title-safe space at the top-left"),
+    ("AST-STORE-002", "Small Capsule master", "1920x1080 PNG", "compact key art: close-up of Melody and Coda with a glowing modular flute, three sound ribbons (teal, plum, coral) curling across a dark ink and parchment background, strong readable silhouette"),
+    ("AST-STORE-003", "Header Capsule master", "1920x1080 PNG", "wide header art: Melody at the centre of the workshop bench, four floating instrument bodies (flute, violin, drum, piano) arranged around her like a family, warm parchment glow"),
+    ("AST-STORE-004", "Library Capsule master", "1920x1080 PNG", "library capsule master: paper-cut valley split into Still on the left and Breathing on the right, with Melody walking across the boundary carrying a glowing instrument"),
+    ("AST-STORE-005", "Library Hero master", "3840x2160 PNG", "wide library hero background: the clockwork workshop interior at night with the round skylight open to soft aurora, Melody small at the bench, wide empty space at the top for library UI"),
+    ("AST-STORE-006", "Library Logo", "1920x1080 PNG transparent", "logo lockup with the words Music Workshop in warm hand-drawn storybook lettering and the subtitle The Symphony of a Silent World, small tuning-fork and key emblem, transparent background, no other text"),
+    ("AST-STORE-007", "Preview Video Thumbnail", "1920x1080 PNG", "thumbnail for a 15-30 second preview video: split moment of Melody playing a flute that lifts a kite on the left and a piano bloom restoring a festival stage on the right, one bold sound ribbon connecting them, no text"),
+]
+
+STORE_SOURCE = [
+    ("AST-STORE-008", "Screenshot 1 - Craft a wooden flute at the bench", "Real 1920x1080 gameplay capture: bench with Body/Core/Material sockets, Wooden Reed Flute preview, Test Phrase shape, no debug UI"),
+    ("AST-STORE-009", "Screenshot 2 - Wake the Sleepbells", "Real 1920x1080 gameplay capture: Lullaby Lane, Melody playing a Gust ribbon at two Sleepbells, Echo Motes visible, clean HUD"),
+    ("AST-STORE-010", "Screenshot 3 - The Unheard Bridge", "Real 1920x1080 gameplay capture: Coda playing the Brass Piano on the Coda Perch, both Ghost Gears turning, bridge restoring"),
+    ("AST-STORE-011", "Screenshot 4 - The Last Score", "Real 1920x1080 gameplay capture: Quiet Spire four-signature ensemble with four Verb ribbons and Living Voice UI"),
+    ("AST-STORE-012", "Screenshot 5 - Two endings, one workshop", "Real 1920x1080 capture: The Last Score choice screen with two equal ending cards, no cursor on a recommendation"),
+    ("AST-STORE-013", "Screenshot 6 - A home full of handmade instruments", "Real 1920x1080 capture: restored workshop hub with Vault shelf, window garden, Coda Perch, and cosmetic lanterns"),
+    ("AST-STORE-014", "Preview video 15-30 seconds", "Real gameplay capture video: 0-3 s hook (silent world, Melody plays first note, flower wakes), 3-8 s crafting, 8-18 s three force examples, 18-24 s workshop restoration, 24-30 s title and release card; no fake urgency, no guaranteed claims"),
+]
+
+# ---------------- UI families and outputs ----------------
+# Each output: (suffix, readable name, pixel spec, variant description)
+UI_FAMILIES = [
+    ("AST-UI-001", "Primary button", "512x256 PNG alpha, 9-slice 96 px border", [
+        ("default", "default", "brass-gold 3-stop gradient #F0C36A to #D9A441 to #B77A22, 8 px bevel, 4 px ink outline, top-left highlight, soft elevation-1 shadow"),
+        ("focused", "focused", "default fill with 3 px #FFD166 outer focus ring and 3 px ink inner ring, gentle inner glow"),
+        ("pressed", "pressed", "darker brass #B77A22 body, bevel travel down 8 px, smaller shadow, highlight dimmed"),
+        ("disabled", "disabled", "muted grey-parchment #CFC5B0 body, flat 2 px outline, no gloss, label area empty"),
+    ]),
+    ("AST-UI-002", "Secondary button", "512x256 PNG alpha, 9-slice 96 px border", [
+        ("default", "default", "parchment 3-stop gradient #FBF1DC to #F4E6CC to #E7D2AE, teal edge trim #2A8C82, 8 px bevel, 4 px ink outline"),
+        ("focused", "focused", "default plus focus ring #FFD166 with ink inner ring"),
+        ("pressed", "pressed", "pressed parchment #E7D2AE, bevel down 8 px, shadow shrunk"),
+        ("disabled", "disabled", "muted #CFC5B0 flat parchment, 2 px outline, no gloss"),
+    ]),
+    ("AST-UI-003", "Icon button frame", "128x128 PNG alpha, 9-slice 32 px border", [
+        ("default", "default", "round-cornered parchment tile, 4 px bevel, 4 px ink outline, small brass corner rivet"),
+        ("focused", "focused", "default plus focus ring #FFD166 and inner ink ring"),
+        ("pressed", "pressed", "teal-tinted parchment pressed down 4 px with smaller shadow"),
+        ("disabled", "disabled", "flat muted tile with 2 px outline and no rivet gloss"),
+    ]),
+    ("AST-UI-004", "Toggle", "256x128 PNG alpha each part", [
+        ("off", "track off", "dark teal-ink pill track #1D2E3A with brass rim, 4 px bevel, 4 px ink outline"),
+        ("on", "track on", "teal #2A8C82 to #1F6F67 gradient pill track with brass rim and subtle inner glow"),
+        ("knob", "knob", "round parchment knob with 4 px ink outline, top-left highlight and tiny teal note cutout"),
+    ]),
+    ("AST-UI-005", "Slider", "512x96 PNG alpha each part", [
+        ("track", "track", "horizontal ink-and-brass groove with parchment fill track and small notch ticks"),
+        ("thumb", "thumb", "round parchment-and-brass thumb with 4 px ink outline and top-left highlight"),
+    ]),
+    ("AST-UI-006", "Tab", "512x128 PNG alpha, 9-slice 48 px border", [
+        ("default", "default", "parchment tab with 4 px ink outline and subtle 3-stop gradient, no underline"),
+        ("selected", "selected", "raised parchment tab with thick teal underline bar, small check notch and inner glow"),
+    ]),
+    ("AST-UI-007", "Parchment card frame", "512x640 PNG alpha, 9-slice 72 px border", [
+        ("default", "default", "elevation-1 parchment card, 3-stop gradient, 8 px bevel, 4 px ink outline, top-left corner brass clip"),
+        ("selected", "selected", "default card with teal #2A8C82 border band inside the ink outline, warm gold #FFE08A inner rim and a small check notch"),
+        ("locked", "locked", "dusty desaturated parchment card with 3 px ink outline, closed brass lock shape in the corner, no gloss"),
+        ("empty", "empty", "dashed ink 3 px rounded frame on translucent parchment, no shadow, small plus mark in the centre"),
+    ]),
+    ("AST-UI-008", "Dark HUD chip", "256x128 PNG alpha, 9-slice 48 px border", [
+        ("default", "default", "dark ink panel gradient #243947 to #13202B, 4 px bevel, 4 px ink outline and thin teal inner rim"),
+        ("warning", "warning", "same dark chip with warm amber #E0A63C inner rim and small exclamation diamond"),
+        ("success", "success", "same dark chip with moss-teal #7FE3D4 inner rim and small check diamond"),
+    ]),
+    ("AST-UI-009", "Modal panel parchment", "768x768 PNG alpha, 9-slice 96 px border", [
+        ("default", "default", "elevation-2 parchment panel, 3-stop gradient, 12 px bevel, 4 px ink outline, top-left brass corner rivets and paper grain"),
+        ("error", "error", "parchment panel with a muted coral header band and small sad brass gear badge at the top"),
+    ]),
+    ("AST-UI-010", "Modal panel dark", "768x768 PNG alpha, 9-slice 96 px border", [
+        ("default", "default", "elevation-2 dark ink panel with blueprint-grid texture at 5 percent and thin brass border, 12 px bevel, 4 px ink outline"),
+    ]),
+    ("AST-UI-011", "Toast frame", "512x128 PNG alpha, 9-slice 48 px border", [
+        ("info", "info", "elevation-3 dark ink toasts with teal rim and paper-note icon socket on the left"),
+        ("success", "success", "elevation-3 dark ink toast with gold-moss rim and check socket"),
+        ("hint", "hint", "elevation-3 parchment toast with teal rim and small bird-shaped Coda icon socket"),
+    ]),
+    ("AST-UI-012", "Seal chip", "128x128 PNG alpha", [
+        ("dormant", "dormant", "round dormant seal medallion in parchment and dull brass, 4 px ink outline, three empty petal segments"),
+        ("active", "active", "same seal with one petal filled warm teal and a thin inner progress ring"),
+        ("latched", "latched", "same seal with all three petals filled amber-gold and a small check embossed in the centre"),
+    ]),
+    ("AST-UI-013", "Mote icon", "96x96 PNG alpha", [
+        ("empty", "empty", "outline-only amber glass seed mote with dashed inner note, low contrast but legible"),
+        ("filled", "filled", "filled amber-and-teal glass mote with a bright note inside and soft glow"),
+        ("new", "new", "filled mote with two small sparkle diamonds and a brighter rim"),
+    ]),
+    ("AST-UI-014", "Echo Dust chip", "256x96 PNG alpha, 9-slice 32 px border", [
+        ("default", "default", "dark HUD pill with a small amber dust jar icon on the left and parchment count area"),
+        ("insufficient", "insufficient", "same chip with muted coral rim and a small minus-diamond badge on the dust jar"),
+    ]),
+    ("AST-UI-015", "Verb icons", "128x128 PNG alpha each", [
+        ("gust", "Gust icon", "sky-teal #2F7C98 spiral wind icon with three curl arms, thick 3 px ink contour and cream inner line, small swirl pattern"),
+        ("resonance", "Resonance icon", "plum #6B4A8C tuning fork with two vibration chevrons, thick 3 px ink contour and cream inner line"),
+        ("pulse", "Pulse icon", "coral #B84F3A three concentric ripple rings with a solid center dot, thick 3 px ink contour"),
+        ("bloom", "Bloom icon", "moss #4F7A3A five-petal flower with an amber center, thick 3 px ink contour and cream inner line"),
+    ]),
+    ("AST-UI-016", "Affinity icons", "128x128 PNG alpha each", [
+        ("verdant", "Verdant icon", "moss #4F7A3A leaf with two veins and three pattern dots, thick 3 px ink contour, cream highlight"),
+        ("clockwork", "Clockwork icon", "brass-brown #8A5A14 eight-tooth gear with a cream chevron pattern ring, thick 3 px ink contour"),
+        ("memory", "Memory icon", "blue #2F6F9E faceted quartz diamond with inner diamond pattern, thick 3 px ink contour, cream highlight"),
+        ("heart", "Heart icon", "coral #B84F3A woven heart-knot with two wave pattern lines, thick 3 px ink contour, cream highlight"),
+    ]),
+    ("AST-UI-017", "Breath pip", "64x64 PNG alpha each", [
+        ("full", "full", "round amber-teal note-shaped pip filled with warm light and a soft inner highlight"),
+        ("empty", "empty", "outline-only note-shaped pip in muted parchment, dashed inner fill"),
+        ("refilling", "refilling", "half-filled pip with a small curved refill arrow around its edge"),
+    ]),
+    ("AST-UI-018", "Part icons", "128x128 PNG alpha, one file per part", [
+        ("body-flute", "Flute body icon", "small Breeze Flute silhouette icon in teal-enamel and brass with wind curl, 3 px ink contour"),
+        ("body-violin", "Violin body icon", "small Resonance Violin silhouette icon with tuning-fork scroll, 3 px ink contour"),
+        ("body-drum", "Drum body icon", "small Heartbeat Drum silhouette icon with heartbeat ring, 3 px ink contour"),
+        ("body-piano", "Piano body icon", "small Memory Piano silhouette icon with crystal keys, 3 px ink contour"),
+        ("core-reed", "Reed core icon", "small warm reed box icon with three holes, 3 px ink contour"),
+        ("core-bellows", "Bellows core icon", "small accordion bellows icon with brass ribs, 3 px ink contour"),
+        ("core-ocarina", "Ocarina core icon", "small slender ocarina icon with four holes, 3 px ink contour"),
+        ("core-chime", "Chime core icon", "small five-chime ring icon with crystal striker, 3 px ink contour"),
+        ("core-arpeggio", "Arpeggio core icon", "small three-lever fan icon with brass hammers, 3 px ink contour"),
+        ("core-dulcimer", "Dulcimer core icon", "small hammered plate on an arm icon, 3 px ink contour"),
+        ("core-membrane", "Membrane core icon", "small round drumhead ring icon with mallet, 3 px ink contour"),
+        ("core-hammer", "Hammer core icon", "small directional hammer icon with spring rail, 3 px ink contour"),
+        ("core-kettle", "Kettle core icon", "small wide kettle bowl icon with two beaters, 3 px ink contour"),
+        ("core-bow", "Bow core icon", "small bow on a sliding rail icon, 3 px ink contour"),
+        ("core-spinet", "Spinet core icon", "small fan-shaped quill box icon with three keys, 3 px ink contour"),
+        ("core-aeolian", "Aeolian core icon", "small long harp bar icon with wind strings, 3 px ink contour"),
+        ("mat-wood", "Whistlewood icon", "small honey wood-grain swatch with a leaf inlay, 3 px ink contour"),
+        ("mat-quartz", "Lumen Quartz icon", "small glowing blue-white quartz crystal swatch, 3 px ink contour"),
+        ("mat-brass", "Brass icon", "small riveted brass plate swatch with a tiny gear, 3 px ink contour"),
+        ("mat-velvet", "Velvet Reed icon", "small crimson woven wrap swatch with a heart-knot clasp, 3 px ink contour"),
+        ("acc-amplifier", "Amplifier icon", "small flared brass horn icon with crank, 3 px ink contour"),
+        ("acc-sustainer", "Sustainer icon", "small tuning-ring icon with hanging pendulum, 3 px ink contour"),
+        ("acc-tuner", "Tuner icon", "small dial-and-gear tuner icon with crystal needle, 3 px ink contour"),
+        ("acc-focuser", "Focuser icon", "small conical iris ring icon with three fins, 3 px ink contour"),
+    ]),
+    ("AST-UI-019", "Menu and HUD icons", "96x96 PNG alpha each", [
+        ("play", "Play icon", "teal-and-brass play triangle inside a soft round button, 3 px ink contour"),
+        ("settings", "Settings icon", "small brass gear with a teal center dot, 3 px ink contour"),
+        ("journal", "Journal icon", "small open parchment book with a red ribbon, 3 px ink contour"),
+        ("map", "Map icon", "small folded parchment map with a teal path line, 3 px ink contour"),
+        ("hint", "Hint icon", "small Coda bird silhouette with a spark, 3 px ink contour"),
+        ("rewind", "Rewind icon", "small counter-clockwise brass clock arrow with five tick marks, 3 px ink contour"),
+        ("reset", "Reset icon", "small circular arrow around a brass gear, 3 px ink contour"),
+        ("pause", "Pause icon", "two parchment bars on a dark chip, 3 px ink contour"),
+        ("lock", "Lock icon", "small brass padlock with keyhole, 3 px ink contour"),
+        ("check", "Check icon", "small moss-teal check mark on parchment, 3 px ink contour"),
+        ("arrow-right", "Arrow right icon", "small brass arrow pointing right, 3 px ink contour"),
+        ("info", "Info icon", "small parchment speech bubble with a teal note mark, 3 px ink contour"),
+        ("credits", "Credits icon", "small brass quill and scroll, 3 px ink contour"),
+        ("back", "Back icon", "small curved brass arrow pointing left, 3 px ink contour"),
+        ("music", "Music icon", "small teal note with a brass tuning-fork stem, 3 px ink contour"),
+        ("accessibility", "Accessibility icon", "small rounded cream figure-and-gear symbol, 3 px ink contour"),
+    ]),
+    ("AST-UI-020", "Level-map node", "192x192 PNG alpha", [
+        ("locked", "locked node", "squashed parchment token with dull brass edge, closed lock emboss and 4 px ink outline"),
+        ("available", "available node", "parchment token with teal ribbon and small play diamond, 4 px ink outline, top-left highlight"),
+        ("current", "current node", "available token with amber-gold outer ring and small double chevron, no glow pulse in static file"),
+        ("complete", "complete node", "parchment token with filled moss-teal check medallion and warm brass rim"),
+        ("study", "study node", "smaller diamond-shaped parchment token with plum ribbon and a tiny sparkle, 4 px ink outline"),
+    ]),
+    ("AST-UI-021", "Chord ribbon", "1024x256 PNG alpha", [
+        ("dormant", "dormant ribbon", "slack grey-parchment ribbon with five muted brass notes and a faint outline, no glow"),
+        ("restored", "restored ribbon", "flowing warm teal-and-gold ribbon with glowing brass notes, soft inner light and a gentle curl"),
+    ]),
+    ("AST-UI-022", "Instrument Gallery cards", "384x512 PNG alpha, one per body and variant", [
+        ("flute-a", "Flute gallery card A", "portrait card of a plain Breeze Flute silhouette in teal and brass on parchment, 2.5D card frame"),
+        ("flute-b", "Flute gallery card B", "portrait card of an ornate Breeze Flute with wind curls and extra keys, teal and gold on parchment"),
+        ("violin-a", "Violin gallery card A", "portrait card of a plain Resonance Violin silhouette with tuning-fork scroll, plum and brass on parchment"),
+        ("violin-b", "Violin gallery card B", "portrait card of an ornate Resonance Violin with vibration lines and inlaid strings, plum and gold"),
+        ("drum-a", "Drum gallery card A", "portrait card of a plain Heartbeat Drum silhouette with one ring, coral and brass on parchment"),
+        ("drum-b", "Drum gallery card B", "portrait card of an ornate Heartbeat Drum with double heartbeat rings and side chimes, coral and gold"),
+        ("piano-a", "Piano gallery card A", "portrait card of a plain Memory Piano silhouette with five keys, moss and brass on parchment"),
+        ("piano-b", "Piano gallery card B", "portrait card of an ornate Memory Piano with crystal blossoms and opened soundboard, moss and gold"),
+    ]),
+    ("AST-UI-023", "Dialogue box", "1024x320 PNG alpha, 9-slice 72 px border", [
+        ("default", "default", "wide parchment dialogue panel, 3-stop gradient, 8 px bevel, 4 px ink outline, corner brass rivets and a small note notch"),
+    ]),
+    ("AST-UI-024", "Portrait frame", "256x256 PNG alpha, 9-slice 40 px border", [
+        ("default", "default", "round-cornered ink-and-brass portrait frame with parchment inner mat, top-left highlight and 4 px ink outline"),
+    ]),
+    ("AST-UI-025", "Ending cards", "640x800 PNG alpha each", [
+        ("cadence", "Cadence card", "amber-gold parchment ending card with a tuning-fork crest, a single perfect closed loop ribbon and tiny sun-ray corners, 4 px ink outline"),
+        ("open", "Open Symphony card", "teal-gold parchment ending card with an open-door crest, four different note ribbons flowing outward and tiny leaf corners, 4 px ink outline"),
+    ]),
+    ("AST-UI-026", "Focus ring", "128x128 PNG alpha, 9-slice 32 px border", [
+        ("default", "focus ring", "rounded 3 px #FFD166 outer ring with 3 px ink #13202B inner ring, transparent center, crisp corners"),
+    ]),
+    ("AST-UI-027", "Pointer and cursor", "48x48 PNG alpha", [
+        ("default", "cursor", "small parchment-and-brass pointer arrow with 3 px ink outline and tiny teal gem, crisp at 32 px"),
+    ]),
+    ("AST-UI-028", "Logo and title lockup", "1600x900 PNG alpha", [
+        ("default", "logo lockup", "storybook logo with the words Music Workshop in warm hand-drawn lettering, smaller subtitle The Symphony of a Silent World, a small tuning-fork-and-key emblem, transparent background, no other text; approve exact wordmark wording"),
+    ]),
+    ("AST-UI-029", "Loading gear spinner", "8 frames x 128x128 PNG sprite sheet (1024x128), 8 columns x 1 row", [
+        ("default", "spinner sheet", "brass gear with teal center turning clockwise in eight equal frames, 4 px ink outline, transparent background, frame 1 top and frame 8 nearly back to start"),
+    ]),
+    ("AST-UI-030", "Map backdrop", "2560x1440 PNG", [
+        ("default", "map backdrop", "top-down-ish storybook paper-diorama valley map without text or nodes: paper hills, forest, cliff terraces, misty gorge and a central tall spire, parchment clouds and brass pin accents, soft top-left light"),
+    ]),
+]
+
+# ---------------- Animation IDs ----------------
+ANM_UI = [
+    ("ANM-UI-001", "Button idle ambient", "Button visible and idle", "Subtle 1.5 percent breathing highlight drift on the top-left bevel; pauses when modal opens", 2400, "Sine in-out", "Yes", "UI shader", "Freezes on current frame; resumes or snaps to default when focus changes", "Static default sprite, no drift", "N/A", "N/A", "P3"),
+    ("ANM-UI-002", "Focus ring pulse", "Gamepad/keyboard focus enters element", "Focus ring draws in 80 ms and pulses opacity 80-100 percent at 1 Hz", 1200, "Ease-out + sine pulse", "Yes while focused", "UI ring", "Snaps to steady ring on focus loss", "Steady ring, no pulse", "SFX-UI-003", "HAP-008", "P1"),
+    ("ANM-UI-003", "Button press down", "Confirm pressed", "Button travels down by bevel height 8 px, shadow shrinks 50 percent, highlight dims 30 percent", 70, "Ease-in", "No", "UI transform + shadow", "If released early, jump to release at current offset", "Static pressed sprite, no travel", "SFX-UI-001", "N/A", "P1"),
+    ("ANM-UI-004", "Button release spring", "Confirm released", "Button springs back with 3 percent overshoot; 160 ms total", 160, "Ease-out back", "No", "UI transform", "Next press interrupts and restarts from current offset", "Static default sprite immediately", "SFX-UI-001", "N/A", "P1"),
+    ("ANM-UI-005", "Button disabled", "Disabled state entered", "Crossfades to disabled sprite over 100 ms, no motion", 100, "Linear", "No", "UI image", "Immediate reset on enable", "Immediate swap", "SFX-UI-004", "N/A", "P2"),
+    ("ANM-UI-006", "Locked wiggle", "Player taps locked item", "Two small 2-degree side wiggles, 180 ms total; lock icon flashes once", 180, "Sine in-out", "No", "UI transform", "Next interaction cancels; settles at 0", "Static shake-free lock icon + text reason", "SFX-UI-004", "HAP-007", "P2"),
+    ("ANM-UI-007", "Toggle change", "Toggle switched", "Knob slides 120 ms with small overshoot; track crossfades off to on", 120, "Ease-in-out", "No", "UI transform + image", "Rapid toggles reverse from current position", "Immediate on/off sprite swap", "SFX-UI-005", "N/A", "P2"),
+    ("ANM-UI-008", "Tab select", "Tab chosen", "Underline grows 180 ms from centre; selected sprite crossfade", 180, "Ease-out", "No", "UI image", "New selection interrupts and restarts", "Immediate underline", "SFX-UI-006", "N/A", "P2"),
+    ("ANM-UI-009", "Card focus lift", "Card focused or selected", "Card lifts 4 px and shadow grows 15 percent over 120 ms", 120, "Ease-out", "No", "UI transform + shadow", "Focus move reverses from current offset", "Static outline + Selected label", "SFX-UI-007", "N/A", "P2"),
+    ("ANM-UI-010", "Panel open", "Modal or panel opens", "Scrim fades 120 ms; panel scales 0.96 to 1.00 and slides 12 px up, 180 ms", 180, "Ease-out", "No", "UI transform + CanvasGroup", "Closing during open snaps to closed", "Panel appears instantly; scrim fades 120 ms", "SFX-UI-008", "N/A", "P1"),
+    ("ANM-UI-011", "Panel close", "Modal or panel closes", "Panel scales to 0.97 and fades 120 ms", 120, "Ease-in", "No", "UI transform + CanvasGroup", "New open cancels and starts from current", "Instant hide", "SFX-UI-002", "N/A", "P1"),
+    ("ANM-UI-012", "Toast slide", "Toast shown", "Toast slides down 16 px and fades in 160 ms; holds 3.0 s; fades out 160 ms", 3320, "Ease-out / linear", "No", "UI transform + CanvasGroup", "New toast replaces old and resets timer", "Toast appears static, holds 3.0 s, fades", "SFX-UI-009", "N/A", "P2"),
+    ("ANM-UI-013", "Slider drag", "Slider value changes", "Thumb follows pointer/input with 60 ms smoothing; fill updates immediately", 60, "Ease-out", "No", "UI transform + fill", "Release settles immediately", "No smoothing, immediate value change", "SFX-UI-003", "N/A", "P2"),
+    ("ANM-UI-014", "Progress fill", "Counter or progress changes", "Fill width interpolates to new value over 240 ms; numeral updates at end", 240, "Ease-out", "No", "UI fill image", "New change starts from current width", "Immediate new width and numeral", "SFX-UI-006", "N/A", "P2"),
+    ("ANM-UI-015", "Count up / down", "Echo Dust or Mote count changes", "Number counts to target over 400 ms in readable steps, chip pulses 1.04 once", 400, "Ease-out", "No", "Text + UI transform", "New count starts from displayed number", "Target number appears immediately", "SFX-UI-012", "N/A", "P2"),
+    ("ANM-UI-016", "Error shake", "Invalid action or insufficient dust", "3 px horizontal shake twice, 160 ms; error text fades in", 160, "Sine in-out", "No", "UI transform", "New error restarts from centre", "No shake; error text and coral icon only", "SFX-UI-004", "HAP-007", "P2"),
+    ("ANM-UI-017", "List scroll fade", "Scroll view scrolled to edge", "Top/bottom fade masks adjust over 120 ms", 120, "Ease-out", "No", "UI mask alpha", "Stops at boundary", "Fade masks jump immediately", "SFX-UI-003", "N/A", "P3"),
+    ("ANM-UI-018", "Instrument preview turn", "Bench or Vault preview visible", "Turntable rotates 360 degrees every 20 s; Test Phrase does a 20 degree nudge and returns", 20000, "Linear loop", "Yes while visible", "3D rotation", "Stops on panel close; resumes at saved angle", "Static three-quarter view, no rotation", "SFX-INS-001", "N/A", "P3"),
+    ("ANM-UI-019", "Socket snap", "Part placed or hovered over valid socket", "Part slides 8 px and snaps with 1.05 squash pulse, 140 ms", 140, "Ease-out back", "No", "UI/3D transform", "Invalid drop returns to origin 140 ms", "Part jumps into socket; static Selected label", "SFX-UI-019", "HAP-001", "P2"),
+    ("ANM-UI-020", "Sound-shape preview pulse", "Test Phrase or signature chip preview", "Shape outline draws once over 450 ms following the Verb ribbon; repeats only on new Test Phrase", 450, "Ease-in-out", "No", "UI vector/shader", "New preview restarts", "Static shape outline + text label", "SFX-INS-002", "N/A", "P2"),
+]
+
+ANM_SCR = [
+    ("ANM-SCR-001", "Boot fade", "Boot load completes", "Black-to-menu crossfade and logo fade, 400 ms", 400, "Ease-in-out", "No", "CanvasGroup", "Input enabled at 300 ms; skip on any key", "Immediate cut", "SFX-UI-017", "N/A", "P2"),
+    ("ANM-SCR-002", "Menu panel in", "Menu screen entered", "Title and primary buttons fade/slide up 20 px in 240 ms stagger 40 ms", 320, "Ease-out", "No", "UI transform", "Back skips to end state", "Instant display", "SFX-UI-008", "N/A", "P2"),
+    ("ANM-SCR-003", "Screen push", "Navigate deeper (Hub to Map, Map to Briefing)", "Old screen slides 3 percent left and dims while new slides in from right, 220 ms", 220, "Ease-out", "No", "CanvasGroup + transform", "Back during push snaps to final state then pops", "Crossfade 120 ms, no slide", "SFX-UI-001", "N/A", "P2"),
+    ("ANM-SCR-004", "Screen pop", "Back navigation", "Reverse push: 180 ms slide/fade", 180, "Ease-in", "No", "CanvasGroup + transform", "New push cancels and starts from current", "Crossfade 100 ms", "SFX-UI-002", "N/A", "P2"),
+    ("ANM-SCR-005", "Modal in", "Modal opened", "Scrim to 62 percent over 120 ms, panel 0.96 to 1.0 + 12 px rise over 180 ms", 180, "Ease-out", "No", "UI transform + scrim", "Close snaps to closed", "Scrim instant, panel static", "SFX-UI-008", "N/A", "P1"),
+    ("ANM-SCR-006", "Modal out", "Modal closed", "Panel fades 100 ms, scrim 120 ms", 120, "Ease-in", "No", "CanvasGroup", "Open cancels and restarts", "Instant hide", "SFX-UI-002", "N/A", "P2"),
+    ("ANM-SCR-007", "Stage load curtain in", "Start stage from briefing", "Parchment curtain closes top-to-bottom 260 ms with a small gear emblem; loading happens behind", 260, "Ease-in-out", "No", "UI mask", "Load failure opens Error after curtain settles", "Instant cut to loading card", "SFX-UI-011", "N/A", "P1"),
+    ("ANM-SCR-008", "Stage load curtain out", "Stage ready", "Curtain opens bottom-to-top 300 ms; HUD fades in at 200 ms", 300, "Ease-out", "No", "UI mask + HUD CanvasGroup", "Input enabled as soon as curtain clears; skip on key", "Instant cut to stage", "SFX-UI-006", "N/A", "P1"),
+    ("ANM-SCR-009", "Results slide in", "Stage complete", "Panel rises 24 px and fades in 260 ms after 150 ms payoff dip", 260, "Ease-out", "No", "UI transform + CanvasGroup", "Continue can skip remaining stagger after 300 ms", "Panel appears static after dip", "SFX-RWD-010", "HAP-005", "P1"),
+    ("ANM-SCR-010", "Hint panel slide", "Hint opened", "Drawer slides in from left 200 ms; dim fades 120 ms", 200, "Ease-out", "No", "UI transform + scrim", "Close snaps out", "Drawer appears instantly with static dim", "SFX-UI-008", "N/A", "P2"),
+    ("ANM-SCR-011", "Credits scroll", "Credits opened", "List scrolls slowly 24 px/s, or thumb-drag; pauses at end", 30000, "Linear loop", "Yes", "UI ScrollRect", "User scroll pauses auto-scroll for 2 s", "Static list with manual scroll only", "MUS-001", "N/A", "P3"),
+    ("ANM-SCR-012", "Ending card transition", "Ending tableau changes or choice confirmed", "Crossfade 500 ms with a 20 px background drift; ending cards fold/fade 400 ms", 500, "Ease-in-out", "No", "UI CanvasGroup + camera drift", "Skip jumps to ending card", "Static crossfade 150 ms, no drift", "MUS-008A", "HAP-005", "P2"),
+]
+
+ANM_CH = [
+    ("ANM-CH-001", "Melody idle", "Idle on ground", "Breathing key wind turns slowly, scarf sways, eyes blink every 3-5 s; 80-frame loop", 4000, "Sine in-out", "Yes", "3D rig + shader", "Any move/play interrupts to action pose in 80 ms", "Static idle pose, no key turn or scarf sway", "SFX-CH-001", "N/A", "P2"),
+    ("ANM-CH-002", "Melody walk", "Move input", "Quick clockwork walk 8-frame loop at 4.2 u/s, slight head bob, footstep contacts at frames 2 and 6", 640, "Linear loop", "Yes", "3D rig + root motion from domain", "Stop blends to idle 120 ms; step sound stops", "Static slide pose, no bob", "SFX-CH-001", "N/A", "P1"),
+    ("ANM-CH-003", "Melody climb", "On ladder", "Alternating hand-over-hand 6-frame loop, key winds faster", 480, "Linear loop", "Yes", "3D rig", "Reaching top blends to idle 100 ms", "Static climb pose, position still changes", "SFX-CH-005", "N/A", "P2"),
+    ("ANM-CH-004", "Melody aim", "Aim input or Play held", "Upper body turns to aim direction, key pauses, one eye narrows; 6-frame pose hold; 100 ms blend", 100, "Ease-out", "No", "3D rig", "Release returns to idle 120 ms", "Static aim pose", "SFX-UI-003", "N/A", "P1"),
+    ("ANM-CH-005", "Melody play - Flute", "Gust channel active", "Raises flute to mouth, cheeks puff, feet tap; loop 1.0 s while channeling", 1000, "Sine in-out", "Yes while channeling", "3D rig + instrument socket", "Release blends to idle 150 ms; instrument stays on shoulder", "Static play pose with aim arc visible", "SFX-INS-001", "HAP-002", "P1"),
+    ("ANM-CH-006", "Melody play - Violin", "Resonance channel active", "Raises violin to shoulder, bow arm loops 0.8 s, body sways", 800, "Sine in-out", "Yes while channeling", "3D rig + instrument socket", "Release lowers bow 150 ms", "Static play pose with Resonance fan visible", "SFX-INS-002", "HAP-002", "P1"),
+    ("ANM-CH-007", "Melody play - Drum", "Pulse press", "Short wind-up and downward tap, 12 frames; returns to idle", 420, "Ease-out", "No", "3D rig + instrument socket", "Next pulse after cooldown restarts", "Single static strike pose with ring", "SFX-INS-003", "HAP-003", "P1"),
+    ("ANM-CH-008", "Melody play - Piano", "Bloom channel active", "Raises one hand and opens palm over keys, fingers ripple 0.9 s loop", 900, "Sine in-out", "Yes while channeling", "3D rig + instrument socket", "Release closes hand 150 ms", "Static play pose with Bloom aura visible", "SFX-INS-004", "HAP-002", "P1"),
+    ("ANM-CH-009", "Melody interact", "Interact action", "Tiny bow and hand flick toward target; 10 frames", 300, "Ease-out", "No", "3D rig", "Any move cancels after 100 ms", "Static interact pose", "SFX-CH-005", "N/A", "P2"),
+    ("ANM-CH-010", "Melody celebrate", "Stage complete or seal latched", "Both arms up, key spins, scarf flare, two small hops; 24 frames", 900, "Ease-out back", "No", "3D rig + VFX", "Any UI input returns to idle 120 ms", "Single static arms-up pose + complete card", "SFX-CH-006", "HAP-004", "P2"),
+    ("ANM-CH-011", "Coda idle hover", "Coda on shoulder or perch", "Floats 2 px up/down at 1.2 s period, preens every 5-8 s; 60-frame loop", 1200, "Sine in-out", "Yes", "3D rig", "Hint/perch triggers interrupt in 80 ms", "Static hover pose", "SFX-CH-007", "N/A", "P2"),
+    ("ANM-CH-012", "Coda follow", "Melody moves", "Tiny wing flutter, follows arc 1.8 u behind, lands on shoulder when stopped", 600, "Ease-in-out", "No", "3D rig", "Stops blend to hover 120 ms", "Static offset pose, no flutter", "SFX-CH-009", "N/A", "P2"),
+    ("ANM-CH-013", "Coda hint chirp", "Hint tier shown", "Coda lands beside hint card, raises tuning fork and chirps twice; 16 frames", 520, "Ease-out", "No", "3D rig + UI", "Close snaps to hover", "Static hint pose + hint card", "SFX-CH-008", "HAP-001", "P2"),
+    ("ANM-CH-014", "Coda lift", "Coda Lift triggers", "Dips below Melody, lifts with a wing flare and a soft feather ring; 18 frames", 400, "Ease-out", "No", "3D rig + VFX", "Landing snaps to hover", "Static safe-spot fade and text", "SFX-CH-010", "HAP-001", "P1"),
+    ("ANM-CH-015", "Coda perch conduct", "Coda plays Coda-slot instrument at Perch", "Hovers over the Perch, tuning fork conducts a rhythm; instrument floats beside Coda; loop while playing", 1000, "Sine in-out", "Yes while playing", "3D rig + instrument prop", "Duration end lowers instrument, returns to hover 150 ms", "Static perch pose + timer text", "SFX-CH-007", "HAP-002", "P1"),
+    ("ANM-CH-016", "Coda comfort", "Dead echo or Reset", "Brief head tilt and soft coo, one wing pat; 14 frames", 420, "Ease-out", "No", "3D rig", "Any input returns to hover", "Static head tilt", "SFX-CH-010", "N/A", "P2"),
+    ("ANM-CH-017", "Aurel echo idle", "Spire memory scene", "Golden semi-transparent echo floats at console, coat hems dissolve slowly; 120-frame loop", 4000, "Sine in-out", "Yes", "3D rig + shader", "Dialogue advances; fades on scene end", "Static echo pose, no dissolve drift", "SFX-CH-011", "N/A", "P2"),
+    ("ANM-CH-018", "Aurel echo speak", "Aurel beat shown", "Head lifts and one hand opens; echo bands ripple once; 20 frames", 800, "Ease-out", "No", "3D rig + shader", "Beat skip snaps to idle", "Static speaking pose + subtitle", "SFX-CH-011", "N/A", "P2"),
+    ("ANM-CH-019", "Aurel flashback waver", "Echo Letter scene", "Soft golden figure appears beside the letter and nods; 36 frames", 1400, "Ease-in-out", "No", "3D rig + VFX", "Skip closes immediately", "Static portrait card", "SFX-CH-013", "N/A", "P3"),
+    ("ANM-CH-020", "Aurel echo fade", "Spire scene ends or ending A", "Echo dissolves into golden notes drifting upward; 48 frames", 1800, "Ease-in-out", "No", "3D rig + VFX", "Ending skip jumps to final card", "Static fade to ending card", "SFX-CH-013", "HAP-005", "P2"),
+    ("ANM-CH-021", "Mara idle", "Hush-Hollow hub/stage", "Wipes hands on apron, looks toward the festival square; 72-frame loop", 3600, "Sine in-out", "Yes", "3D rig", "Dialogue opens blends 100 ms", "Static idle pose", "SFX-CH-014", "N/A", "P3"),
+    ("ANM-CH-022", "Mara laugh", "Lullaby finale", "Laughs into her fist, shoulders bounce, lantern pin glows; 30 frames", 1250, "Ease-out back", "No", "3D rig + VFX", "Returns to idle 200 ms", "Static joyful pose + caption", "SFX-CH-015", "HAP-003", "P2"),
+    ("ANM-CH-023", "Mara offer", "Post-finale hub", "Offers a small seed cake, warm nod; 24 frames", 900, "Ease-out", "No", "3D rig", "Ends in idle", "Static offer pose", "SFX-CH-014", "N/A", "P3"),
+    ("ANM-CH-024", "Tobin idle", "Hush-Hollow", "Holds kite string with both hands, shifts weight; 60-frame loop", 2800, "Sine in-out", "Yes", "3D rig", "Kite pull interrupts 100 ms", "Static idle pose", "SFX-CH-017", "N/A", "P3"),
+    ("ANM-CH-025", "Tobin kite pull", "Kite sequence", "Pulls string, leans back as kite lifts, scarf flies; 24 frames", 1000, "Ease-out", "No", "3D rig", "Returns to idle 160 ms", "Static pull pose", "SFX-CH-017", "N/A", "P2"),
+    ("ANM-CH-026", "Tobin giggle", "Lullaby finale", "Covers mouth then throws arms wide in a laugh; 28 frames", 1200, "Ease-out back", "No", "3D rig", "Returns to idle 200 ms", "Static arms-wide pose + caption", "SFX-CH-016", "HAP-003", "P2"),
+    ("ANM-CH-027", "Orin idle", "Anvil Heights", "Taps a nervous rhythm on his glove, glances at bell; 60-frame loop", 3000, "Sine in-out", "Yes", "3D rig", "Dialogue/action blends 100 ms", "Static idle pose", "SFX-CH-020", "N/A", "P3"),
+    ("ANM-CH-028", "Orin nervous tap", "Pre-bell moment", "Fast finger taps on metal railing, shoulders tense; 16 frames", 640, "Linear", "No", "3D rig", "Stops on dialogue advance", "Static pose, no tapping", "SFX-CH-019", "N/A", "P2"),
+    ("ANM-CH-029", "Orin bell strike", "Steady Hammer finale", "Two-handed swing of the forge bell hammer, braces on impact; 26 frames", 1100, "Ease-in then ease-out", "No", "3D rig + VFX", "Ending beat skips to result pose", "Static strike pose + bell spark card", "SFX-CH-021", "HAP-004", "P2"),
+    ("ANM-CH-030", "Brindle idle", "Anvil Heights", "Tail swish, bell collar jingle, stamps twice; 64-frame loop", 3200, "Sine in-out", "Yes", "3D rig", "Leap/bleat interrupts 100 ms", "Static idle pose", "SFX-CH-024", "N/A", "P3"),
+    ("ANM-CH-031", "Brindle leap", "Ledge follow", "Springs up 1.0 u and lands with a little head shake; 22 frames", 880, "Ease-out", "No", "3D rig", "Lands into idle 120 ms", "Static landing pose", "SFX-CH-023", "N/A", "P3"),
+    ("ANM-CH-032", "Brindle bleat", "Steady Hammer finale", "Lifts head, stamps twice, bright steady bleat with bell shake; 28 frames", 1200, "Ease-out", "No", "3D rig + VFX", "Returns to idle 200 ms", "Static proud pose + caption", "SFX-CH-022", "HAP-003", "P2"),
+    ("ANM-CH-033", "Sena call", "West tower", "Cups hands around mouth, leans forward, scarf trails; 24 frames", 1000, "Ease-out", "No", "3D rig", "Returns to idle 160 ms", "Static call pose", "SFX-CH-025", "N/A", "P2"),
+    ("ANM-CH-034", "Sena listen", "Unheard Bridge finale", "Tilts head toward east tower, scarf stills, eyes soften; 30 frames", 1300, "Ease-in-out", "No", "3D rig", "Returns to idle 200 ms", "Static listening pose + caption", "SFX-CH-027", "N/A", "P2"),
+    ("ANM-CH-035", "Daro signal", "East tower", "Waves both brass signal flags in a crisp X pattern; 20 frames", 800, "Ease-out", "No", "3D rig", "Returns to idle 160 ms", "Static flag pose", "SFX-CH-028", "N/A", "P2"),
+    ("ANM-CH-036", "Daro lower trumpet", "Unheard Bridge finale", "Lowers the signal horn, nods slowly with a small smile; 26 frames", 1100, "Ease-out", "No", "3D rig", "Returns to idle 200 ms", "Static lowered-horn pose + caption", "SFX-CH-030", "N/A", "P2"),
+]
+
+ANM_FX = [
+    ("ANM-FX-001", "Colour combo step 1 - Spark", "Color combo step 1", "Flipbook of a teal spark ring blooming once around a receiver, 8 frames at 30 fps; no camera shake", 260, "Ease-out", "No", "VFX flipbook + sprite", "New step 1 restarts; receiver activation end state persists independently", "Static teal outline and Chain 1 text", "SFX-RWD-001", "HAP-001", "P1"),
+    ("ANM-FX-002", "Colour combo step 2 - Rise", "Color combo step 2", "Flipbook of amber double ring and 20 sparks, 10 frames at 28 fps", 360, "Ease-out", "No", "VFX flipbook + particles", "Replaced by step 3 if chained; otherwise completes", "Static amber double outline and Chain 2 text", "SFX-RWD-004", "HAP-002", "P2"),
+    ("ANM-FX-003", "Colour combo step 3 - Strong", "Color combo step 3", "Flipbook of coral triple ring, 28 sparks and one ribbon, 12 frames at 29 fps; 2 px nudge off in reduced motion", 420, "Ease-out", "No", "VFX flipbook + particles", "Replaced by step 4 if chained; otherwise completes", "Static coral triple outline and Chain 3 text", "SFX-RWD-005", "HAP-003", "P2"),
+    ("ANM-FX-004", "Colour combo step 4 - Cadence", "Color combo step 4", "Flipbook of four rings, 40 multi-colour sparks and a four-point star, 14 frames at 27 fps; 60 ms hit-stop; no flash over 3 per second", 520, "Ease-out", "No", "VFX flipbook + particles + camera nudge", "New stage event clears immediately; never overlaps another level 4+ event", "Static bright-amber star card and Cadence! text; no nudge or hit-stop", "SFX-RWD-006", "HAP-004", "P1"),
+    ("ANM-FX-005", "Seal latch burst", "Chord Seal latches", "Flipbook of a wax-gold seal filling and 12 sparks in one ring, 10 frames at 30 fps", 450, "Ease-out", "No", "VFX flipbook + UI seal", "Immediate latch end state; burst can be cut by modal open", "Static latched seal and Seal n of m text", "SFX-RWD-008", "HAP-003", "P1"),
+    ("ANM-FX-006", "Stage complete petals", "Stage Movement Complete", "Flipbook of 24 parchment, teal and brass petals drifting down over the results panel, 40 frames at 24 fps", 1800, "Ease-in-out", "No", "2D particles + UI", "Continue cuts remaining petals to final results", "No petals; static Movement Complete card", "SFX-RWD-010", "HAP-005", "P1"),
+    ("ANM-FX-007", "Restoration wave", "Region chord restored or milestone", "Flipbook of a broad teal-gold light wave rolling across a diorama with tiny leaves and notes, 16 frames at 30 fps", 2400, "Ease-in-out", "No", "VFX flipbook + layer crossfade", "Skip jumps to Breathing end state", "Static restored tableau and text card", "SFX-RWD-011", "HAP-005", "P2"),
+    ("ANM-FX-008", "Living Voice orb arc", "Voice collected", "Flipbook of one voice orb arcing from character to the four-slot voice strip with a trail, 18 frames at 30 fps", 1400, "Ease-in-out", "No", "VFX flipbook + UI", "Skip places orb in strip immediately", "Static Living Voice card and count", "SFX-RWD-012", "HAP-005", "P2"),
+    ("ANM-FX-009", "Chain reset", "Chain lapses or dead echo", "Flipbook of a soft grey ring dissolving downward, 6 frames at 24 fps", 250, "Ease-in", "No", "VFX flipbook", "New chain restarts from step 1", "Static grey outline and Chain reset text", "SFX-RWD-009", "N/A", "P3"),
+    ("ANM-FX-010", "Assembly sparks", "Instrument saved to Vault", "Flipbook of 8 brass sparks and a snap ring around the bench sockets, 8 frames at 30 fps", 450, "Ease-out", "No", "VFX flipbook", "Next assemble restarts", "Static assembled end pose and label", "SFX-RWD-013", "HAP-002", "P2"),
+    ("ANM-FX-011", "Breath refill puff", "Breath Bloom used", "Flipbook of a cream puff and three note motes rising into Breath pips, 10 frames at 30 fps", 300, "Ease-out", "No", "VFX flipbook + UI", "New refill restarts; pips fill independently", "Static pips filled and Breath full text", "SFX-RWD-002", "HAP-002", "P2"),
+    ("ANM-FX-012", "Hint spark", "Hint highlight shown on stage", "Flipbook of a warm spark and paper tick around a highlighted object, 8 frames at 30 fps, then a steady ring for 6 s", 6000, "Ease-out then hold", "No (one-shot plus hold)", "VFX flipbook + world ring", "Next Play or Close clears highlight", "Static outline around target with Hint text", "SFX-CH-008", "HAP-001", "P2"),
+]
+
+# ---------------- SFX bases ----------------
+SFX_INS = [
+    ("SFX-INS-001", "Flute body layer", "Body articulation", "Flute breath attack and loop", "A true wooden flute attack: airy chiff, warm fundamental around G4, gentle vibrato; loops 1800 ms cleanly at the breath point", 1800, "SFX-GP/Play; SCR-PLAY-01", True, "SFX", "-18 LUFS base"),
+    ("SFX-INS-002", "Violin body layer", "Body articulation", "Violin bow swell", "A warm bowed violin swell on G3-D4, rosin softness, no harsh scratch; 1800 ms loop", 1800, "Play; SCR-PLAY-01", True, "SFX", "-18 LUFS base"),
+    ("SFX-INS-003", "Drum body layer", "Body articulation", "Drum hit", "A deep friendly hand drum hit with soft mallet, warm low thump around D2 and a short papery skin attack; 500 ms one-shot", 500, "Play Pulse; SCR-PLAY-01", False, "SFX", "-16 LUFS one-shot"),
+    ("SFX-INS-004", "Piano body layer", "Body articulation", "Piano bloom chord", "A soft felt piano/celesta chord cluster in C Lydian, warm attack, glassy tail; 1400 ms one-shot or loopable sustain", 1400, "Play Bloom; SCR-PLAY-01", True, "SFX", "-18 LUFS base"),
+    ("SFX-INS-005", "Reed core layer", "Core articulation", "Reed core", "A balanced single-reed tongue: clear woody midrange, quick attack, soft release; sits on top of SFX-INS-001; 900 ms", 900, "Core Reed on Flute", True, "SFX", "-20 LUFS layer"),
+    ("SFX-INS-006", "Bellows core layer", "Core articulation", "Bellows core", "A wide airy bellows whoosh with low pressure and accordion-rib flutter; 1200 ms loop", 1200, "Core Bellows on Flute", True, "SFX", "-19 LUFS layer"),
+    ("SFX-INS-007", "Ocarina core layer", "Core articulation", "Ocarina core", "A focused narrow ocarina tone with clean hollow windway; 900 ms loop", 900, "Core Ocarina on Flute", True, "SFX", "-20 LUFS layer"),
+    ("SFX-INS-008", "Chime core layer", "Core articulation", "Chime core", "A balanced ring of five small brass chimes, radial shimmer, soft crystal striker; 1100 ms", 1100, "Core Chime on Piano", True, "SFX", "-20 LUFS layer"),
+    ("SFX-INS-009", "Arpeggio core layer", "Core articulation", "Arpeggio core", "A bright forward fan of three quick crystal notes, harp-like; 1000 ms", 1000, "Core Arpeggio on Piano", False, "SFX", "-19 LUFS layer"),
+    ("SFX-INS-010", "Dulcimer core layer", "Core articulation", "Dulcimer core", "A hammered dulcimer shimmer with paired soft mallets, placed ahead; 1200 ms", 1200, "Core Dulcimer on Piano", True, "SFX", "-20 LUFS layer"),
+    ("SFX-INS-011", "Membrane core layer", "Core articulation", "Membrane core", "A taut round membrane thump, balanced radial, soft mallet; 500 ms", 500, "Core Membrane on Drum", False, "SFX", "-17 LUFS layer"),
+    ("SFX-INS-012", "Hammer core layer", "Core articulation", "Hammer core", "A directional brass hammer clack with short low push; 500 ms", 500, "Core Hammer on Drum", False, "SFX", "-17 LUFS layer"),
+    ("SFX-INS-013", "Kettle core layer", "Core articulation", "Kettle core", "A wide kettle drum boom with round tail, soft beaters; 800 ms", 800, "Core Kettle on Drum", False, "SFX", "-17 LUFS layer"),
+    ("SFX-INS-014", "Bow core layer", "Core articulation", "Bow core", "A balanced bow on strings: airy bow change, warm sustain; 1200 ms loop", 1200, "Core Bow on Violin", True, "SFX", "-20 LUFS layer"),
+    ("SFX-INS-015", "Spinet core layer", "Core articulation", "Spinet core", "A short wide spinet fan of three plucked quills; 800 ms", 800, "Core Spinet on Violin", False, "SFX", "-19 LUFS layer"),
+    ("SFX-INS-016", "Aeolian core layer", "Core articulation", "Aeolian core", "A long narrow aeolian harp shimmer with fine wind strings; 1400 ms loop", 1400, "Core Aeolian on Violin", True, "SFX", "-20 LUFS layer"),
+    ("SFX-INS-017", "Whistlewood material layer", "Material timbre", "Whistlewood timbre", "A living wood resonator shimmer with leaf-like overtones, warm and dry; 1500 ms", 1500, "Material Whistlewood in any instrument", True, "SFX", "-21 LUFS layer"),
+    ("SFX-INS-018", "Lumen Quartz material layer", "Material timbre", "Lumen Quartz timbre", "A pale crystal resonance with glassy beating partials and memory sparkle; 1800 ms", 1800, "Material Lumen Quartz in any instrument", True, "SFX", "-21 LUFS layer"),
+    ("SFX-INS-019", "Brass material layer", "Material timbre", "Brass timbre", "A warm brushed-brass harmonic ring with tiny mechanical tick; 1500 ms", 1500, "Material Brass in any instrument", True, "SFX", "-21 LUFS layer"),
+    ("SFX-INS-020", "Velvet Reed material layer", "Material timbre", "Velvet Reed timbre", "A soft crimson felt-and-reed warmth with breathy human-like vowel colour, no words; 1500 ms", 1500, "Material Velvet Reed in any instrument", True, "SFX", "-21 LUFS layer"),
+]
+
+SFX_GP_EXTRA = {
+    3: ("Plaque open", "A small parchment scroll and brass tick as the signature plaque unfolds; 350 ms"),
+    4: ("Echo Lock hum", "A soft two-tone enamel receiver hum with a key-like click when active; 700 ms"),
+    5: ("Chord Seal latch", "A warm wax-and-brass latch click followed by a two-note chord; 600 ms"),
+    6: ("Chord Crown open", "A soft brass crown shimmer and doorway air bloom; 1200 ms"),
+    7: ("Sleepbell unfold", "A sleepy petal creak, soft leaf unfurl and tiny bell tinkle; 900 ms"),
+    8: ("Glider Kite lift", "Paper sail flutter and small wooden rail roll, rising pitch; 1000 ms"),
+    9: ("Pinwheel Winch turn", "Brass pinwheel whirr and a pawl click at the end; 900 ms"),
+    10: ("Echo Fog part", "Soft violet mist whoosh with distant glassy memory sparkle; 900 ms"),
+    11: ("Heart Banner lift", "Silk snap and warm airy puff as cloth unfurls; 800 ms"),
+    12: ("Seedpod Bridge knit", "Verdant creak, leaf rustle and root-like brass clicks; 1000 ms"),
+    13: ("Spectral Scaffold solidify", "Ghostly tuning-hum resolving into a solid metallic ring; 800 ms"),
+    14: ("Memory Bridge reveal", "Glass-like constellation chime with soft quartz shimmer; 900 ms"),
+    15: ("Listening Shell open", "Spiral shell unscrew tone and a small warm voice-like hum, no words; 900 ms"),
+    16: ("Hollow Log roll", "Mossy wooden roll and soft thump settling; 800 ms"),
+    17: ("Ore Cube slide", "Brass-banded stone scrape and settle clunk; 600 ms"),
+    18: ("Memory Bell ring", "Clear glass-bronze bell with a short quartz tail; 1100 ms"),
+    19: ("Courage Drum beat", "Single steady ceremonial drum beat with warm spread; 800 ms"),
+    20: ("Garden Bloom unfold", "Layered petals opening with a fresh leafy sigh; 900 ms"),
+    21: ("Ghost Gear turn", "Spectral gear whirr and friendly mechanical clunk; 1000 ms"),
+    22: ("Forgotten Place restore", "Blueprint-like shimmer and wooden stage planks snapping into place; 1200 ms"),
+    23: ("Cherished Keepsake glow", "Small music-box pluck and warm cloth rustle; 1000 ms"),
+    24: ("Breath Bloom puff", "Soft flower puff and three rising note blips; 450 ms"),
+    25: ("Echo Mote collect", "Tiny glass seed pluck with a bright music-note ping; 350 ms"),
+    26: ("Pressure Plate click", "Low brass-edged stone click and latched thunk; 350 ms"),
+    27: ("Resonance Gate open", "Wood-and-brass rollers rolling upward with a soft chime; 900 ms"),
+    28: ("Wave Wall thud", "Muffled slate thud where a sound ribbon stops; 300 ms"),
+    29: ("Coda Perch shimmer", "Small cushioned perch tone and tuning-fork shimmer; 700 ms"),
+}
+
+SFX_CH = [
+    ("SFX-CH-001", "Melody footsteps", "Melody moves", "Tiny clockwork footsteps: soft brass tap with a felt sole and faint spring; 4-step loop at 150 ms spacing", 600, "Walk loop", False),
+    ("SFX-CH-002", "Melody key trill", "Idle, idea, or bench", "A small winding-key trill, five rapid clockwork ticks; 300 ms", 300, "Idle/idea", False),
+    ("SFX-CH-003", "Melody voice A", "Dialogue line A", "A short wordless glass-bell voice motif in G major, curious rising third; 280 ms", 280, "STB Melody", False),
+    ("SFX-CH-004", "Melody voice B", "Dialogue line B or thought", "A softer descending two-note wordless motif, warm; 240 ms", 240, "STB Melody", False),
+    ("SFX-CH-005", "Melody interact", "Interact", "A tiny hand flick with a brass tick; 180 ms", 180, "Interact", False),
+    ("SFX-CH-006", "Melody celebrate", "Stage complete", "A bright rising four-note bell phrase with key whirr; 700 ms", 700, "Celebrate", False),
+    ("SFX-CH-007", "Coda chirp", "Idle/appear", "A three-note glass chirp, bright and round; 280 ms", 280, "Coda", False),
+    ("SFX-CH-008", "Coda hint chirp", "Hint opened", "Two eager upward chirps followed by a soft tuning-fork ping; 450 ms", 450, "Hint", False),
+    ("SFX-CH-009", "Coda wing whirr", "Follow/lift", "A tiny clockwork wing whirr with a soft feather flutter; 500 ms", 500, "Coda move", False),
+    ("SFX-CH-010", "Coda comfort coo", "Coda Lift or dead echo", "A warm low two-note coo with a gentle wing pat; 420 ms", 420, "Comfort", False),
+    ("SFX-CH-011", "Aurel low hum", "Echo speaks", "A low warm cello-like hum on G2-D3 with breath, wordless; 900 ms", 900, "Aurel", False),
+    ("SFX-CH-012", "Aurel quill scratch", "Letter scene", "A gentle quill scratch on parchment; 600 ms", 600, "Echo Letter", False),
+    ("SFX-CH-013", "Aurel echo bell", "Echo appears/fades", "A soft distant bell with a warm golden hum tail; 1400 ms", 1400, "Aurel", False),
+    ("SFX-CH-014", "Mara rolling hum", "Mara speaks", "A warm rolling hummed phrase, flour-baker friendly; 500 ms", 500, "Mara", False),
+    ("SFX-CH-015", "Mara laugh", "Lullaby finale", "A bright bell-like rolling laugh, short and genuine; 800 ms", 800, "Mara", False),
+    ("SFX-CH-016", "Tobin giggle motif", "Tobin laughs", "A child's giggle rendered as a tiny flute-and-pizzicato motif, no words; 600 ms", 600, "Tobin", False),
+    ("SFX-CH-017", "Tobin kite string", "Kite scene", "A taut string hum and paper sail flutter; 600 ms", 600, "Tobin", False),
+    ("SFX-CH-018", "Tobin skip", "Tobin moves", "Two small light skipping steps with a bell accent; 420 ms", 420, "Tobin", False),
+    ("SFX-CH-019", "Orin hammer tap", "Orin idle/nervous", "A nervous finger-tap rhythm on metal, three uneven ticks; 520 ms", 520, "Orin", False),
+    ("SFX-CH-020", "Orin nervous hum", "Orin speaks", "A small shaky wordless hum that steadies at the end; 420 ms", 420, "Orin", False),
+    ("SFX-CH-021", "Orin bell strike", "Steady Hammer finale", "A clear brass forge-bell strike with a proud ring; 1500 ms", 1500, "Orin", False),
+    ("SFX-CH-022", "Brindle bleat", "Brindle speaks/bleats", "A bright goat bleat with a steady brave vibrato, rounded not harsh; 520 ms", 520, "Brindle", False),
+    ("SFX-CH-023", "Brindle hoof clatter", "Brindle moves", "Quick hooves on stone with a small slide; 380 ms", 380, "Brindle", False),
+    ("SFX-CH-024", "Brindle collar jingle", "Brindle idle", "A small brass bell collar jingle with two light shakes; 420 ms", 420, "Brindle", False),
+    ("SFX-CH-025", "Sena pennywhistle call", "Sena speaks/calls", "A low clear pennywhistle call, four notes, warm and open; 650 ms", 650, "Sena", False),
+    ("SFX-CH-026", "Sena scarf flutter", "Sena moves", "A sound-wave shaped scarf fluttering in two soft snaps; 450 ms", 450, "Sena", False),
+    ("SFX-CH-027", "Sena warm hello", "Sena softens", "A warm two-note hummed hello with a smile; 520 ms", 520, "Sena", False),
+    ("SFX-CH-028", "Daro cornet signal", "Daro signals", "A bright crisp cornet signal, three notes, proud but friendly; 600 ms", 600, "Daro", False),
+    ("SFX-CH-029", "Daro flag snap", "Daro signals", "Two mirrored brass flags snapping neatly; 360 ms", 360, "Daro", False),
+    ("SFX-CH-030", "Daro surprised oh", "Daro softens", "A small surprised two-note cornet rise then a soft drop; 420 ms", 420, "Daro", False),
+    ("SFX-CH-031", "Finch low call", "Twin Finches", "A round low finch two-note call, woody and sweet; 320 ms", 320, "Twin Finches", False),
+    ("SFX-CH-032", "Finch high answer", "Twin Finches", "A bright high finch answer that fits over the low call; 300 ms", 300, "Twin Finches", False),
+]
+
+SFX_UI = [
+    ("SFX-UI-001", "Confirm", "Confirm button", "Warm parchment-and-brass confirm tap with a soft two-note lift; 160 ms", 160, "UI", False),
+    ("SFX-UI-002", "Back", "Back/cancel", "Soft low parchment flip; 140 ms", 140, "UI", False),
+    ("SFX-UI-003", "Focus", "Focus moves", "Tiny dry brass tick, no pitch melody; 60 ms", 60, "UI", False),
+    ("SFX-UI-004", "Disabled or locked", "Invalid or locked action", "Muted padded thunk with a tiny descending second, never harsh; 180 ms", 180, "UI", False),
+    ("SFX-UI-005", "Toggle", "Toggle switched", "Small wooden-and-brass switch click on/off variants; 110 ms", 110, "UI", False),
+    ("SFX-UI-006", "Tab or tier", "Tab/tier change", "Small page-tab swish with a light brass tick; 130 ms", 130, "UI", False),
+    ("SFX-UI-007", "Select", "Card selected", "Warm short bell-pop; 150 ms", 150, "UI", False),
+    ("SFX-UI-008", "Modal open", "Modal/panel opens", "Soft paper unfold and small airy chord; 220 ms", 220, "UI", False),
+    ("SFX-UI-009", "Toast", "Toast appears", "Light glass tap with a tiny paper slide; 120 ms", 120, "UI", False),
+    ("SFX-UI-010", "Page turn", "Journal page", "Parchment page turn, soft fibre rustle; 260 ms", 260, "UI", False),
+    ("SFX-UI-011", "Save tick", "Autosave completes", "Two quiet clockwork ticks and a faint secure click; 180 ms", 180, "UI", False),
+    ("SFX-UI-012", "Dust gain or spend", "Echo Dust count changes", "Small amber bead chime, gain rises slightly and spend falls slightly; 200 ms", 200, "UI", False),
+    ("SFX-UI-013", "Cosmetic stamp", "Cosmetic owned", "Soft brass stamp press and tiny sparkle; 280 ms", 280, "UI", False),
+    ("SFX-UI-014", "Reverse clock", "Rewind 5 s", "Short gentle clockwork reverse whirr, 350 ms", 350, "UI", False),
+    ("SFX-UI-015", "Soft reset", "Reset Room", "Soft spring release and settle, 320 ms", 320, "UI", False),
+    ("SFX-UI-016", "Ending card flip or page", "Encore page turn", "Gentle parchment page turn with a warm chord hint; 400 ms", 400, "UI", False),
+    ("SFX-UI-017", "Boot chime", "Boot logo", "Soft three-note glass chime with a warm pad; 900 ms", 900, "UI", False),
+    ("SFX-UI-018", "Pause tick", "Pause/resume", "One muted clock tick and soft duck cue; 140 ms", 140, "UI", False),
+    ("SFX-UI-019", "Part socket snap", "Part placed", "Crisp brass-and-wood socket snap with a tiny satisfying ring; 150 ms", 150, "UI", False),
+    ("SFX-UI-020", "Recovery chime", "Save recovery succeeds", "Warm resolved two-note chime; 450 ms", 450, "UI", False),
+]
+
+SFX_AMB = [
+    ("SFX-AMB-001", "Workshop room tone", "Workshop hub", "Warm interior room tone: soft clock ticks, a low friendly boiler hum, distant wood creak, no melody; 30 s seamless loop", 30000, "Workshop", True),
+    ("SFX-AMB-002", "Lullaby Lane air", "REG-01", "Gentle paper-hill breeze, distant wind chimes, soft bird chirps, quiet playful air; 30 s loop", 30000, "REG-01", True),
+    ("SFX-AMB-003", "Anvil Heights forge", "REG-02", "Low forge hum, distant measured hammer taps, soft steam hiss, no harsh metal shriek; 30 s loop", 30000, "REG-02", True),
+    ("SFX-AMB-004", "Twofold Reach gorge", "REG-03", "Wide misty gorge wind, distant waterfall hush, occasional low flute-like echo; 30 s loop", 30000, "REG-03", True),
+    ("SFX-AMB-005", "Quiet Spire hum", "REG-04", "Very soft glassy air hum, distant aurora shimmer, tiny clockwork ticks like slow stars; 30 s loop", 30000, "REG-04", True),
+    ("SFX-AMB-006", "World Map paper", "SCR-MAP-01", "Soft parchment rustle, faint ceiling-mobile ticks, warm low pad; 24 s loop", 24000, "Map", True),
+    ("SFX-AMB-007", "Post-game night", "Post-game workshop", "Warm night room tone with crickets outside, gentle music-box wind-down, quiet and safe; 30 s loop", 30000, "Post-game", True),
+    ("SFX-AMB-008", "Quiet pre-resolution air", "Choice and ending transitions", "Near-silent airy pad with a single distant glass note every 8 s, creates the 150-300 ms quiet-dip bed; 24 s loop", 24000, "SCR-FINALE-01 / SCR-END-01", True),
+]
+
+SFX_RWD = [
+    ("SFX-RWD-001", "Chain step 1 chime", "Colour combo step 1", "A single clear teal-glass chime on C5 with a short soft tail; 320 ms", 320),
+    ("SFX-RWD-002", "Breath refill glissando", "Breath Bloom", "Three quick rising note blips C5-E5-G5 with a little puff; 380 ms", 380),
+    ("SFX-RWD-003", "Echo Mote pluck", "Echo Mote collected", "A small glass seed pluck on D5 with a bright note ping; 300 ms", 300),
+    ("SFX-RWD-004", "Chain step 2 chime", "Colour combo step 2", "An amber-glass chime on E5 with a double ring tail; 380 ms", 380),
+    ("SFX-RWD-005", "Chain step 3 chime", "Colour combo step 3", "A coral-glass chime on G5 with a ribbon-like up-sweep; 440 ms", 440),
+    ("SFX-RWD-006", "Chain step 4 Cadence chord", "Colour combo step 4", "A bright glass chime on C6 followed by a full warm pentatonic chord C-E-G-A; 650 ms", 650),
+    ("SFX-RWD-007", "Ensemble window two-note", "Window starts or refreshes", "A clear two-note question phrase C5-G5, soft and attentive, with a rising variant for refresh; 300 ms", 300),
+    ("SFX-RWD-008", "Seal latch chime", "Chord Seal latch", "A warm wax-and-brass latch click then a G5-C6 chime pair; 600 ms", 600),
+    ("SFX-RWD-009", "Soft correction", "Dead echo or window close", "A gentle muted thud (v1) or descending G4-E4 two-note (v2), never harsh; 350 ms", 350),
+    ("SFX-RWD-010", "Stage complete chord", "Movement Complete", "A full warm major chord with soft bell, piano and a breathy flute top, 1800 ms; starts after a 150-300 ms quiet dip", 1800),
+    ("SFX-RWD-011", "Region cadence", "Region Chord restored", "A four-note rising regional cadence with a wordless choir pad and one bell; 2400 ms", 2400),
+    ("SFX-RWD-012", "Living Voice motif", "Living Voice collected", "A four-note vocal-like motif (Tobin, Brindle, Finches, or Melody) with warm harmonic bloom; 1600 ms", 1600),
+    ("SFX-RWD-013", "Assembly ratchet and note", "Instrument assembled", "A short brass ratchet, snap, and the new instrument's own single Test note; 500 ms", 500),
+    ("SFX-RWD-014", "Finale choice chord", "Finale choice confirmed", "A low warm sustained chord with both amber and teal-gold colours, slow 600 ms swell; 900 ms", 900),
+]
+
+# ---------------- Music stems ----------------
+MUSIC = [
+    # cue, stem, title, when, mood, bpm, key, length_s, stem_role
+    ("MUS-001", "MUS-001-base", "Main Menu - The Quiet Workshop", "Main menu, intro end, credits", "gentle, curious, patient", 72, "G major", 64, "warm felt piano, soft pad and room tone; sparse, no drums"),
+    ("MUS-001", "MUS-001-keys", "Main Menu - Glass Keys", "Main menu when a save exists", "hopeful, sparkling", 72, "G major", 64, "glass-bell arpeggio, high and delicate, fades in after 8 s"),
+    ("MUS-002", "MUS-002-base", "Workshop - Parts and Wonder", "Workshop hub", "cozy, inventive, safe", 88, "F major", 64, "felt piano, pizzicato bass, warm sustained pad"),
+    ("MUS-002", "MUS-002-tinker", "Workshop - Tinker Percussion", "Workshop hub when bench is open", "tactile, playful", 88, "F major", 64, "small clockwork ticks, woodblock, brushed paper percussion"),
+    ("MUS-002", "MUS-002-melody", "Workshop - Handmade Melody", "Workshop hub after first region restored", "warm, proud, homey", 88, "F major", 64, "sweet reed flute and music-box melody, simple and singable"),
+    ("MUS-003", "MUS-003-base", "Lullaby Lane - Base", "REG-01 stages", "gentle, sunny, slightly wistful", 96, "G major", 96, "warm strings and felt piano, soft bass, airy pad; gentle percussion only in Breathing state"),
+    ("MUS-003", "MUS-003-gust", "Lullaby Lane - Gust Pad", "REG-01 when a Gust instrument plays or a Gust lock is active", "airy, open", 96, "G major", 96, "breathy flute pad and filtered air whoosh, no melody, sidechain gentle"),
+    ("MUS-003", "MUS-003-bloom", "Lullaby Lane - Bloom Melody", "REG-01 when a Bloom lock is active or restored", "tender, waking", 96, "G major", 96, "music-box and glockenspiel melody, warm and sparse"),
+    ("MUS-003", "MUS-003-festival", "Lullaby Lane - Festival", "REG-01 Breathing state and after LVL-01-04", "joyful, bright, communal", 96, "G major", 96, "accordion-like reed, tambourine, clapping rhythm, flute countermelody; never carnival-loud"),
+    ("MUS-004", "MUS-004-base", "Anvil Heights - Base", "REG-02 stages", "steadfast, blue-grey, warm underneath", 104, "D minor to D major", 96, "low strings, felt piano, soft low pad, sparse anvil-like tick"),
+    ("MUS-004", "MUS-004-pulse", "Anvil Heights - Pulse Rhythm", "REG-02 when a Pulse instrument plays or a Pulse lock is active", "steady, brave", 104, "D minor to D major", 96, "soft bass drum, frame drum and anvil-tap rhythm, uncluttered, heartbeat-like"),
+    ("MUS-004", "MUS-004-resonance", "Anvil Heights - Resonance Strings", "REG-02 when a Resonance lock is active", "focused, shimmering", 104, "D minor to D major", 96, "viola and violin ostinato, ethereal harmonics, no harsh bowing"),
+    ("MUS-004", "MUS-004-forge", "Anvil Heights - Forge Choir", "REG-02 Breathing state and after LVL-02-04", "proud, communal, warm", 104, "D major", 96, "wordless low choir pad, horn-like brass, full strings; stately not bombastic"),
+    ("MUS-005", "MUS-005-base", "Twofold Reach - Base", "REG-03 stages", "misty, expectant, spacious", 88, "A Dorian", 96, "warm pad, felt piano, soft low pulse, wide reverb"),
+    ("MUS-005", "MUS-005-west", "Twofold Reach - West Motif", "REG-03 near Sena or a west lock", "low, earnest, calling", 88, "A Dorian", 96, "low pennywhistle motif and soft hand drum, open fifths"),
+    ("MUS-005", "MUS-005-east", "Twofold Reach - East Motif", "REG-03 near Daro or an east lock", "bright, proud, answering", 88, "A Dorian", 96, "bright cornet motif and small brass flags, crisp but friendly"),
+    ("MUS-005", "MUS-005-duet", "Twofold Reach - Bridge Duet", "REG-03 when both motifs are active or after LVL-03-03", "connected, harmonising", 88, "A Dorian", 96, "west and east motifs overlapping in harmony, flutes answering like finches, full warm pad"),
+    ("MUS-006", "MUS-006-base", "The Quiet Spire - Base", "REG-04 stages", "awe, quiet grief, wonder", 76, "C Lydian", 96, "glass piano, sustained choir pad, very soft sub, spacious"),
+    ("MUS-006", "MUS-006-memory", "The Quiet Spire - Memory Shimmer", "REG-04 when a Memory lock is active", "nostalgic, luminous", 76, "C Lydian", 96, "crystal chimes, reversed piano swells, soft shimmering harmonics"),
+    ("MUS-006", "MUS-006-aurora", "The Quiet Spire - Aurora Choir", "REG-04 Breathing state", "hopeful, vast, gentle", 76, "C Lydian", 96, "wordless high choir, warm strings, floating harp, no percussion"),
+    ("MUS-006", "MUS-006-open", "The Quiet Spire - Open Cadence", "REG-04 after LVL-04-02 or during a four-voice ensemble", "earned, glowing, alive", 76, "C Lydian", 96, "full ensemble of piano, strings, choir, bell and four voice motifs, still gentle"),
+    ("MUS-007", "MUS-007-base", "The Last Score - Base", "SCR-FINALE-01 and LVL-04-02 console", "solemn, tender, suspended", 72, "C major", 80, "solo felt piano and low strings, lots of air, unresolved gentle chords"),
+    ("MUS-007", "MUS-007-voice1", "The Last Score - Tobin Voice", "When Voice 1 slot is active", "bright, playful, young", 72, "C major", 80, "flute-and-pizzicato giggle motif, light and affectionate"),
+    ("MUS-007", "MUS-007-voice2", "The Last Score - Brindle Voice", "When Voice 2 slot is active", "bold, warm, steady", 72, "C major", 80, "horn-like brave bleat motif with soft hoof rhythm, rounded and noble"),
+    ("MUS-007", "MUS-007-voice3", "The Last Score - Finches Voice", "When Voice 3 slot is active", "two-part, airy, bright", 72, "C major", 80, "two flutes in call-and-answer duet, one low one high, interlocking"),
+    ("MUS-007", "MUS-007-voice4", "The Last Score - Melody Heart", "When Voice 4 slot is active", "honest, tender, alive", 72, "C major", 80, "clockwork heartbeat tick-tick pulse with a warm hummed two-note motif, never mechanical-cold"),
+    ("MUS-008A", "MUS-008A-base", "Ending A - Maestro's Cadence Base", "Ending A sequence", "peaceful, perfect, bittersweet", 72, "C major", 90, "warm strings, piano and slow choir pad, seamless and perfectly repeating"),
+    ("MUS-008A", "MUS-008A-cadence", "Ending A - Cadence Choir", "Ending A full cadence", "beautiful, unchanging, golden", 72, "C major", 90, "full four-voice choir with bells and piano, resolves to the same phrase every 16 s so it feels looped, never hollow or sinister"),
+    ("MUS-008B", "MUS-008B-base", "Ending B - Open Symphony Base", "Ending B sequence", "warm, lively, communal", 84, "C Lydian", 90, "piano, strings, hand percussion and soft bass, breathing tempo with small human variations"),
+    ("MUS-008B", "MUS-008B-open", "Ending B - Open Choir", "Ending B full open symphony", "joyful, imperfect, alive", 84, "C Lydian", 90, "four village motifs answering in different keys and registers, hand claps, flutes, brass, wordless choir, evolving each 8 bars"),
+]
+
+HAPTICS = [
+    ("HAP-001", "Light tick", "Any Play, focus, Mote", "Single 12 ms light pulse", "Light", "Keyboard/gamepad haptics device (Steam Deck rumble supported); Settings toggle"),
+    ("HAP-002", "Medium pulse", "Receiver activation, chain step 2, refill, Tune bought", "Two 10 ms pulses 30 ms apart", "Medium", "Haptics toggle"),
+    ("HAP-003", "Strong thrum", "Chain step 3, Seal latch, final choice, Pulse hit", "One 28 ms strong pulse with 15 ms tail", "High", "Haptics toggle"),
+    ("HAP-004", "Payoff pattern", "Chain step 4 Cadence, celebrate", "Medium, strong, light 40 ms pattern", "High", "Haptics toggle"),
+    ("HAP-005", "Milestone swell", "Stage complete, region restored, Living Voice, ending", "Slow 60 ms swell with 20 ms hold then soft fade", "Medium-high", "Haptics toggle"),
+    ("HAP-006", "Seal click", "Chord Seal latches (alternative short cue)", "One 15 ms crisp click", "Medium", "Haptics toggle"),
+    ("HAP-007", "Soft error", "Error shake or locked wiggle", "Two 10 ms pulses 40 ms apart", "Light", "Haptics toggle"),
+    ("HAP-008", "Focus tick", "Aim lock on valid receiver", "One 8 ms micro-pulse", "Light", "Haptics toggle"),
+]
+
+FONTS = [
+    ("AST-FONT-001", "Fraunces", "Display / titles", "SIL Open Font License 1.1, Google Fonts, variable softened axis; fallback Georgia / Times New Roman"),
+    ("AST-FONT-002", "Atkinson Hyperlegible", "Body / UI", "SIL Open Font License 1.1, Braille Institute, Google Fonts; fallback Verdana / Tahoma"),
+]
+
+if __name__ == "__main__":
+    print("ui outputs", sum(len(f[3]) for f in UI_FAMILIES))
+    print("visual ast", 32 + len(WORKSHOP_ENV) + len(CHARACTERS) * 2 + len(INSTRUMENTS) + len(OBJECTS) + len(VFX) + sum(len(f[3]) for f in UI_FAMILIES) + len(ENDINGS))
+    print("music", len(MUSIC))

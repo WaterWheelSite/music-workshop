@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-01-02",
+  "regionId": "REG-01",
+  "titleKey": "level/LVL-01-02.title",
+  "name": "Kite Weather",
+  "tier": "Easy",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 85,
+    "expectedMinutes": 9,
+    "teachingKey": "teach/cone_width_bellows"
+  },
+  "panels": 2,
+  "objects": [
+    {
+      "instanceId": "GK-A",
+      "objectId": "OBJ-008",
+      "pos": [
+        9.5,
+        4.5
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "GK-B",
+      "objectId": "OBJ-008",
+      "pos": [
+        13.0,
+        4.5
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "SB-C",
+      "objectId": "OBJ-007",
+      "pos": [
+        20.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant",
+      "links": [
+        "GATE-2"
+      ]
+    },
+    {
+      "instanceId": "SB-D",
+      "objectId": "OBJ-007",
+      "pos": [
+        26.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "GATE-2",
+      "objectId": "OBJ-027",
+      "pos": [
+        24.5,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "BRIDGE-1",
+      "objectId": "OBJ-027",
+      "pos": [
+        14.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "PLAQUE-1",
+      "objectId": "OBJ-003",
+      "pos": [
+        11.25,
+        1.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        14.0,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        24.5,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        28.0,
+        0.0
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-K",
+      "pos": [
+        11.25,
+        0.0
+      ],
+      "covers": [
+        "GK-A",
+        "GK-B"
+      ]
+    },
+    {
+      "padId": "P-C",
+      "pos": [
+        16.5,
+        0.0
+      ],
+      "covers": [
+        "SB-C"
+      ]
+    },
+    {
+      "padId": "P-D",
+      "pos": [
+        22.0,
+        0.0
+      ],
+      "covers": [
+        "SB-D"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "direct",
+      "links": [
+        "GK-A",
+        "GK-B"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "direct",
+      "links": [
+        "SB-C"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      28.0,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-01-02.crown"
+  },
+  "echoMotes": [
+    [
+      3.0,
+      0.6
+    ],
+    [
+      18.0,
+      0.6
+    ],
+    [
+      26.0,
+      1.0
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-BELLOWS",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-K",
+      "targetInstanceId": "GK-A",
+      "action": "gust",
+      "holdTicks": 14,
+      "alsoTargets": [
+        "GK-B"
+      ]
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-REED",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-C",
+      "targetInstanceId": "SB-C",
+      "action": "gust",
+      "holdTicks": 14
+    }
+  ],
+  "hints": {
+    "nudge": "Your Reed cone is too narrow for both kites. Try a wider Core.",
+    "point": "Equip the Bellows Core at the bench, then stand at P-K under both kites and aim upward.",
+    "plan": "1. Equip the Bellows Core on the Whistlewood Flute. 2. From P-K, hold Play so the wide cone covers both kites. 3. Cross the bridge, then wake Sleepbell C from P-C. 4. Reach the Crown."
+  },
+  "storyBeatIds": [
+    "STB-007",
+    "STB-008",
+    "STB-009"
+  ],
+  "musicId": "MUS-003",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": null,
+    "unlocksOnClear": [
+      "CORE-BELLOWS",
+      "CORE-OCARINA",
+      "ACC-AMPLIFIER"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Whistlewood Bellows Flute"
+  ]
+}

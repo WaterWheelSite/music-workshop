@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-02-02",
+  "regionId": "REG-02",
+  "titleKey": "level/LVL-02-02.title",
+  "name": "Strings in the Dust",
+  "tier": "Easy",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 85,
+    "expectedMinutes": 10,
+    "teachingKey": "teach/resonance_same_body_two_materials"
+  },
+  "panels": 2,
+  "objects": [
+    {
+      "instanceId": "SS-A",
+      "objectId": "OBJ-013",
+      "pos": [
+        11.0,
+        0.0
+      ],
+      "verb": "Resonance",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "SS-B",
+      "objectId": "OBJ-013",
+      "pos": [
+        17.0,
+        2.0
+      ],
+      "verb": "Resonance",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "MB-C",
+      "objectId": "OBJ-014",
+      "pos": [
+        24.0,
+        2.0
+      ],
+      "verb": "Resonance",
+      "affinity": "Memory"
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        14.0,
+        3.4
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        26.0,
+        3.4
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        29.0,
+        2.0
+      ]
+    },
+    {
+      "instanceId": "PARTS-CRATE",
+      "objectId": "OBJ-003",
+      "pos": [
+        2.2,
+        0.0
+      ],
+      "role": "parts-crate",
+      "unlocks": [
+        "BODY-VIOLIN",
+        "CORE-BOW"
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-A",
+      "pos": [
+        6.5,
+        0.0
+      ],
+      "covers": [
+        "SS-A"
+      ]
+    },
+    {
+      "padId": "P-B",
+      "pos": [
+        14.0,
+        0.0
+      ],
+      "covers": [
+        "SS-B"
+      ]
+    },
+    {
+      "padId": "P-C",
+      "pos": [
+        20.5,
+        2.0
+      ],
+      "covers": [
+        "MB-C"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "SS-A",
+        "SS-B"
+      ],
+      "windowTicks": 120,
+      "links": [
+        "SS-A",
+        "SS-B"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "direct",
+      "links": [
+        "MB-C"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      29.0,
+      2.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-02-02.crown"
+  },
+  "echoMotes": [
+    [
+      2.0,
+      0.6
+    ],
+    [
+      17.0,
+      2.6
+    ],
+    [
+      27.5,
+      2.6
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-A",
+      "targetInstanceId": "SS-A",
+      "action": "resonance",
+      "holdTicks": 12
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-B",
+      "targetInstanceId": "SS-B",
+      "action": "resonance",
+      "holdTicks": 12
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-C",
+      "targetInstanceId": "MB-C",
+      "action": "resonance",
+      "holdTicks": 12
+    }
+  ],
+  "hints": {
+    "nudge": "A Brass violin makes ghost-iron real; a Lumen Quartz violin reveals the memory bridge.",
+    "point": "Craft both violins at the Parts Crate; play the Brass one at P-A and P-B within 6 s, then the Quartz one at P-C.",
+    "plan": "1. Craft a Brass Bow Violin and a Lumen Quartz Bow Violin. 2. Hold Resonance on Spectral Scaffold A from P-A, cross, and hold on Scaffold B from P-B within 6.0 s. 3. Climb to P-C and hold Resonance on the Memory Bridge with the Quartz violin. 4. Reach the Crown."
+  },
+  "storyBeatIds": [
+    "STB-021",
+    "STB-022",
+    "STB-023"
+  ],
+  "musicId": "MUS-004",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": null,
+    "unlocksOnClear": [
+      "CORE-SPINET",
+      "CORE-AEOLIAN",
+      "MAT-VELVET"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Brass Bow Violin",
+    "Lumen Quartz Bow Violin"
+  ]
+}

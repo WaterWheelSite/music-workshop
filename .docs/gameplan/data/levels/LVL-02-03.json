@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-02-03",
+  "regionId": "REG-02",
+  "titleKey": "level/LVL-02-03.title",
+  "name": "The Heartlift",
+  "tier": "Medium",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 70,
+    "expectedMinutes": 13,
+    "teachingKey": "teach/bloom_clockwork_prep_first"
+  },
+  "panels": 3,
+  "objects": [
+    {
+      "instanceId": "GG-1",
+      "objectId": "OBJ-021",
+      "pos": [
+        12.0,
+        4.2
+      ],
+      "verb": "Bloom",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "OC-1",
+      "objectId": "OBJ-017",
+      "pos": [
+        15.0,
+        2.5
+      ],
+      "verb": "Pulse",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "PL-1",
+      "objectId": "OBJ-026",
+      "pos": [
+        18.0,
+        2.5
+      ],
+      "verb": "Pulse",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "SS-1",
+      "objectId": "OBJ-013",
+      "pos": [
+        23.0,
+        2.5
+      ],
+      "verb": "Resonance",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "LIFT-1",
+      "objectId": "OBJ-027",
+      "pos": [
+        10.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        20.0,
+        3.4
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        25.0,
+        3.4
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        28.0,
+        2.5
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-GEAR-D",
+      "pos": [
+        10.5,
+        0.0
+      ],
+      "covers": [
+        "GG-1"
+      ]
+    },
+    {
+      "padId": "P-GEAR-U",
+      "pos": [
+        14.0,
+        2.5
+      ],
+      "covers": [
+        "GG-1"
+      ]
+    },
+    {
+      "padId": "P-CUBE",
+      "pos": [
+        13.5,
+        2.5
+      ],
+      "covers": [
+        "OC-1",
+        "PL-1"
+      ]
+    },
+    {
+      "padId": "P-SS",
+      "pos": [
+        19.5,
+        2.5
+      ],
+      "covers": [
+        "SS-1"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "GG-1",
+        "PL-1"
+      ],
+      "windowTicks": 200,
+      "links": [
+        "GG-1",
+        "PL-1"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "direct",
+      "links": [
+        "SS-1"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      28.0,
+      2.5
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-02-03.crown"
+  },
+  "echoMotes": [
+    [
+      2.0,
+      0.6
+    ],
+    [
+      16.0,
+      3.1
+    ],
+    [
+      27.0,
+      3.1
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-GEAR-D",
+      "targetInstanceId": "GG-1",
+      "action": "bloom",
+      "holdTicks": 10
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-CUBE",
+      "targetInstanceId": "OC-1",
+      "action": "pulse",
+      "holdTicks": 1
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-CUBE",
+      "targetInstanceId": "OC-1",
+      "action": "pulse",
+      "holdTicks": 1,
+      "alsoTargets": [
+        "PL-1"
+      ]
+    },
+    {
+      "step": 4,
+      "instrument": {
+        "body": "BODY-VIOLIN",
+        "core": "CORE-BOW",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-SS",
+      "targetInstanceId": "SS-1",
+      "action": "resonance",
+      "holdTicks": 12
+    }
+  ],
+  "hints": {
+    "nudge": "Turn the ghost gear, ride the lift, and push the cube onto the plate before the gear fades.",
+    "point": "Play the Brass Piano at P-GEAR-D, step onto the lift, then play the Brass Drum at P-CUBE twice.",
+    "plan": "1. From P-GEAR-D, Bloom the Ghost Gear. 2. Step onto Lift 1 and ride to the high platform. 3. From P-CUBE, tap Pulse twice to slide the ore cube onto the plate. 4. From P-SS, hold Resonance on the Spectral Scaffold. 5. Cross and reach the Crown. If the gear fades, replay it from P-GEAR-U."
+  },
+  "storyBeatIds": [
+    "STB-024",
+    "STB-025",
+    "STB-026"
+  ],
+  "musicId": "MUS-004",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": null,
+    "unlocksOnClear": [
+      "ACC-FOCUSER"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Brass Chime Piano",
+    "Brass Membrane Drum",
+    "Brass Bow Violin"
+  ]
+}

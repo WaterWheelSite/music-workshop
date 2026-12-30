@@ -1,0 +1,47 @@
+{
+  "seed": 20261230,
+  "runs_per_policy": 10000,
+  "total_sources": 2080,
+  "total_sinks": 1920,
+  "surplus_when_all_collected_and_all_bought": 160,
+  "core_path_dust_required": 0,
+  "cohorts": {
+    "saver": {
+      "runs": 10000,
+      "min_ending_balance": 1440,
+      "median_ending_balance": 1580.0,
+      "max_ending_balance": 1720,
+      "negative_balance_events": 0,
+      "blocked_stages": 0,
+      "avg_motes": 28.02,
+      "avg_studies": 0,
+      "avg_tunes": 0,
+      "avg_cosmetics": 0
+    },
+    "completionist": {
+      "runs": 10000,
+      "min_ending_balance": 160,
+      "median_ending_balance": 160.0,
+      "max_ending_balance": 160,
+      "negative_balance_events": 0,
+      "blocked_stages": 0,
+      "avg_motes": 42,
+      "avg_studies": 6,
+      "avg_tunes": 72,
+      "avg_cosmetics": 6
+    },
+    "casual": {
+      "runs": 10000,
+      "min_ending_balance": 1100,
+      "median_ending_balance": 1550.0,
+      "max_ending_balance": 1900,
+      "negative_balance_events": 0,
+      "blocked_stages": 0,
+      "avg_motes": 21.03,
+      "avg_studies": 4.2,
+      "avg_tunes": 4.56,
+      "avg_cosmetics": 1.8
+    }
+  },
+  "pass": true
+}

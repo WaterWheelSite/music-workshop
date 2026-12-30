@@ -1,0 +1,113 @@
+# Accessibility and Localization — Music Workshop: The Symphony of a Silent World
+
+Owner of measurable accessibility rules (`A11Y-01`–`A11Y-20`), settings, sound-off map, captions, colourblind/motion/photosensitivity rules and localisation workflow. UI tokens/layout live in `screens-and-ui.md`; animation alternatives live in `animation-audio.md`; ethics rule 13 lives in `references/ethics.md`; ethics audit row `EQ-19` is in `ethics-audit.md`.
+
+## 1. Accessibility requirements
+
+Target **WCAG 2.2 Level AA** for UI and menu interaction, plus PC/Steam Deck platform access guidance (`POL-012`). Every rule has a measurable acceptance criterion and a test in `test-notes.md`.
+
+| Rule ID | Area | Requirement | Measurement / acceptance | Tests |
+|---|---|---|---|---|
+| `A11Y-01` | Colour and contrast | Normal text ≥ **4.5:1**; large text and essential UI ≥ **3:1**; text never over busy art without a solid/gradient scrim | Measured token pairs: text-primary `#1E2A33` on surface `#F4E6CC` 11.88:1; text-secondary `#4B5A63` 5.79:1; accent-teal-text `#1F6F67` 4.83:1; accent-brass-text `#8A5A14` 4.79:1; success `#2E6B3A` 5.19:1; warning `#8A4F0C` 5.32:1; error `#B03A2E` 4.88:1; text-on-dark `#F4E6CC` on `#13202B` 13.42:1; muted `#B8C4C9` 9.28:1; focus ring `#FFD166` on ink 11.48:1. Contrast script re-run on final tokens/palette; all HUD text sits on an opaque dark chip or parchment card | `TC-A11Y-001`, `TC-A11Y-002` |
+| `A11Y-02` | Colour is never the only signal | Every Verb, Affinity, state, warning and reward has a shape/icon/pattern/text backup | Verb: Gust spiral, Resonance tuning fork, Pulse concentric rings, Bloom flower (shape + pattern + name). Affinity: Verdant leaf + dots, Clockwork gear + chevrons, Memory quartz + diamonds, Heart knot + waves (icon + pattern + name). Seals, windows, chain steps, errors and selection all carry text or icons | `TC-A11Y-002`, `TC-UI-005`, `TC-CORE-006` |
+| `A11Y-03` | Sound-off play | The whole game is completable with all audio muted | Full playthrough of `LVL-01-01`, `LVL-01-03`, `LVL-02-04`, `LVL-03-03`, `LVL-04-02`, both finales with Master 0 / mute; every critical cue has a visual substitute (§3); no puzzle requires audio | `TC-A11Y-003`, `TC-A11Y-004` |
+| `A11Y-04` | Captions and text alternatives | Every meaningful story line and audio cue has a caption or visual substitute; no meaning is audio-only | 60 story beats are text-first with speaker labels; all 121 SFX bases have a visual substitute in `animation-audio.md` §3; ambience captions are non-essential; captions default On; caption box supports 2 lines at 150% | `TC-A11Y-011`, `TC-NAR-004` |
+| `A11Y-05` | Reduced motion | Settings toggle removes screen shake, camera nudge, hit-stop, slow motion, parallax/ambient drift, particle travel, bounce/overshoot, turntable, typewriter, confetti and pulsing rings; replaces with static colour, outline, text and crossfades | Compare every `ANM` reduced-motion column in `animation-audio.md`; with Reduced Motion On, no camera impulse, no overshoot, no particle travel, no ambient drift; crossfade ≤150 ms; all information still visible | `TC-A11Y-005`, `TC-ANM-004` |
+| `A11Y-06` | Text size | Settings offer **100 / 125 / 150%** text; at 150% body text is at least 33 px, all actions remain visible and operable without clipping | Layout test at 100%, 125%, 150% on all screens; no truncated buttons, no hidden actions; scrolling allowed; 140% pseudo-localisation also passes | `TC-A11Y-007`, `TC-A11Y-012`, `TC-UI-018` |
+| `A11Y-07` | Keyboard-only play | Entire game playable with keyboard only, including menus, crafting, loadout, gameplay, hints, pause, settings and finale choice | `CTRL-01`–`14` keyboard bindings; Assisted Aim + aim fine-tune; no mouse-only action; visible focus; logical tab order; no focus trap; full keyboard run of P1/P2 and one finale | `TC-A11Y-008`, `TC-UI-016` |
+| `A11Y-08` | Gamepad-only play and remap | Entire game playable with an XInput gamepad; every action remappable; no required multi-key chords; hold-free option for all holds | `CTRL-01`–`14` gamepad map; `SCR-CONTROLS-01` remap and reset defaults; `CTRL-14` hold-free toggle; Reset hold converted to press in hold-free mode; focus order and back tested | `TC-A11Y-009`, `TC-UI-017` |
+| `A11Y-09` | Screen reader and semantics | Every interactive element has a role/label/state; key state changes are announced; menus, settings, hint text, crafting and finale choice are navigable and readable | Windows Narrator pass over Menu, Settings, Bench, Satchel, Pause, Hint, Finale Choice; labels include current value/state; announcements non-spammy (focus, seal latch, hint, window expiry); labels are localized strings | `TC-A11Y-013` |
+| `A11Y-10` | Colourblind modes | Colourblind-safe palette toggle plus shape/icon/pattern backups for every colour-coded element; protanopia, deuteranopia and tritanopia simulations pass | Simulate every gameplay screen under all three filters; Verb/Affinity/state recognition ≥95% without colour names; toggled palette uses Okabe-Ito-safe fills with unchanged shapes/labels; previews live | `TC-A11Y-002`, `TC-A11Y-014` |
+| `A11Y-11` | High contrast | High Contrast mode flattens gloss/gradients/texture, uses black/white/yellow/cyan/red tokens, 3 px outlines and a flat focus ring; information preserved | Toggle in Settings; inspect every screen; measured contrast ≥7:1 for text, accents `#FFD400` 14.67:1, `#00E5FF` 13.65:1, `#FF6B6B` 7.57:1 on black; no meaning lost | `TC-A11Y-006`, `TC-UI-005` |
+| `A11Y-12` | Photosensitivity | No more than **3 flashes per second**; no full-screen white flash; no strobe; bright reward step is small-area and ≤520 ms | Frame-by-frame review of `ANM-FX-001`–`012`, endings, region restoration, modal transitions; automated luminance/flash analyzer reports ≤3 flashes/s and no full-frame white; reduced-motion static alternatives | `TC-A11Y-010` |
+| `A11Y-13` | Subtitles and captions | Subtitles default On; speaker names; max two lines; caption backgrounds ≥70% opaque; audio cues captioned; text 150% safe | Story table in `narrative.md`; subtitle box at 100% and 150%; captions for Coda chirps, dead echo, ensemble window close, Living Voice motifs and ambience cues where meaningful; no audio-only story | `TC-A11Y-011`, `TC-NAR-004` |
+| `A11Y-14` | Haptics toggle | Independent Haptics on/off in Settings; haptics never the only feedback; default On for gamepad, no haptics for keyboard/mouse | Toggle off disables all `HAP-001`–`008`; every haptic event has a visual/audio text alternative; no puzzle depends on haptics | `TC-AUD-007` |
+| `A11Y-15` | Hold-free and no timed input | Every hold action can be converted to press/toggle; no action requires holding a button for a long time; hints pause; Reset hold becomes press in hold-free mode | `CTRL-04` hold-free Play, `CTRL-14`; Reset tap under hold-free; Channel toggle shows state; no time-limited UI except local puzzle windows with visible paused-on-hint behavior | `TC-A11Y-015`, `TC-PLAY-010` |
+| `A11Y-16` | Targets and focus | Interactive targets ≥ **48×48 px** (UI buttons ≥ 64×64), ≥ 8 px spacing between adjacent targets, visible focus ring (3 px `#FFD166` + 3 px ink) at ≥ 3:1 against adjacent colours | Measure all interactive bounds at 1080p and 150%; focus ring contrast check on parchment and dark; no target overlap | `TC-A11Y-016`, `TC-UI-005` |
+| `A11Y-17` | Display and aspect ratios | 16:9, 16:10 and 21:9 supported with no cropped HUD or hidden text; minimum 1280×720; 1280×800 Steam Deck verified; 4:3 letterboxed and not a launch target | Layout test matrix: 1920×1080, 2560×1440, 1280×720, 1280×800, 2560×1080, 3440×1440 at 100% and 150% | `TC-A11Y-007`, `TC-UI-018` |
+| `A11Y-18` | Accessible tutorial | Tutorial prompts work in standard, sound-off and reduced-motion modes; no timers; skip and replay; prompts ≤12 words; wrong input gets a gentle hint | Test `LVL-01-01`, `01-03`, `02-01`, `02-02`, `03-03` prompts in all three modes; "Tutorial prompts" On/First-time/Off and Journal replay; no ad/purchase prompt | `TC-A11Y-018`, `TC-PT-002` |
+| `A11Y-19` | Pause, exit and safe progress | Pause or leave safely from any gameplay state; back closes top popup first; progress saved at every Chord Seal checkpoint; no progress lost on focus loss or app kill | Back/Esc path on every screen; focus-loss auto-pause; Return to Workshop and quit/resume from checkpoint; kill-during-stage test | `TC-UI-004`, `TC-SAVE-004`, `TC-SAVE-005` |
+| `A11Y-20` | Localisation readiness | English-only launch with every string keyed (no baked text), 40% expansion allowance, pseudo-localisation pass, OFL fonts with fallback, number/plural formatting, workflow documented | Automated string-key scan: zero literal UI/story strings in prefabs/scenes/art; pseudo-loc 140% layout pass; font licence proofs; culture-aware number formatting tests | `TC-A11Y-012`, `TC-UI-018` |
+
+## 2. Settings (accessibility-relevant)
+
+All settings live in `SCR-SETTINGS-01` (Global profile, auto-saved) and are reachable from the main menu and Pause (some from the Hub). Defaults are `ASM`: Master 80%, Music 70%, Instrument 85%, SFX 80%, UI 70%, Voice/Characters 75%, Ambience 55%, Mono Audio Off, Subtitles On, Captions On, **Reduced Motion Off**, **High Contrast Off**, **Colourblind-safe palette Off**, **Haptics On (gamepad)**, **Text Scale 100%**, **Assisted Aim On**, Aim Assist Standard, **Hold-free Play Off**, Tutorial Prompts On (First time), Skip All Story Beats Off, Hint Offer On, Screen Shake On (automatically disabled by Reduced Motion), Ambient Motion On (automatically disabled by Reduced Motion), Language English.
+
+- Changing text scale, contrast, palette or reduced motion applies instantly with live preview and reflows the Settings panel without losing focus.
+- Reduced Motion is not forced by colour/contrast modes; each toggle is independent; OS-level "reduce motion" is detected on first launch and suggested once via a non-blocking toast ("Reduced motion is available in Settings") without enabling it silently.
+- No accessibility setting is sold, gated or timed. All toggles have keyboard/gamepad focus and On/Off labels; sliders announce percentages.
+- Settings are saved atomically to `settings.json` in the same local save directory; defaults restore per tab via "Reset tab".
+
+## 3. Sound-off play map
+
+The game can be understood and completed with no audio. The **Visual Sound Language** is a first-class system, not a subtitle afterthought.
+
+| Game element | Audio cue (base ID) | Visual / text substitute (always on; never only in sound-off mode) | Test |
+|---|---|---|---|
+| Play input | Instrument layer `SFX-INS-*` | Instrument mechanism kicks (`ANM-CH-005..008`), aim arc, Breath pip spends, 1 small spark; instrument card highlights | `TC-A11Y-003` |
+| Gust | `SFX-INS-001` + core | Teal-sky cone of curling ribbon shapes, spiral icon on the aim arc and card, target objects push/lift | `TC-A11Y-003` |
+| Resonance | `SFX-INS-002` + core | Plum fan/beam with tuning-fork icon and vibration lines; ghost structures become solid and outlined | `TC-A11Y-003` |
+| Pulse | `SFX-INS-003` + core | Coral ring expanding with concentric-circle icon; ring edge flashes once per receiver hit | `TC-A11Y-003` |
+| Bloom | `SFX-INS-004` + core | Moss-green aura with five-petal flower icon and floating petals; restored objects get a timer ring | `TC-A11Y-003` |
+| Affinity | Material layer `SFX-INS-017..020` | Matching sigil icon + pattern on the plaque, aim card and receiver: leaf/dots, gear/chevrons, quartz/diamonds, knot/waves | `TC-A11Y-002` |
+| Receiver activation | `SFX-GP-0NN` | Object active pose; outline ring; chain badge "Chain 1"; caption "[object] wakes" optional caption | `TC-CORE-006` |
+| Dead echo | `SFX-RWD-009` | Grey ripple, plaque shows "Needs: Bloom + Memory" with held sigils; no shake in reduced motion | `TC-CORE-008` |
+| Ensemble window | `SFX-RWD-007` | Shared ring around all members with numeric "Window 6.0 s"; HUD notice; on close "Window closed — try again" text | `TC-CORE-011` |
+| Chain step | `SFX-RWD-001/004/005/006` | Chain badge text "Chain 1/2/3" or "Cadence!"; ring count (1–4) and star icon; colour is redundant | `TC-CORE-019` |
+| Breath empty/refill | `SFX-UI-004` / `SFX-RWD-002` | Empty pip outline + "Refilling…" text/ring; Breath Bloom puffs and fills pips | `TC-CORE-004` |
+| Hint | `SFX-CH-008` | Hint card text, tier dots, highlight ring on target; no audio needed to read hints | `TC-CORE-024` |
+| Story / characters | `SFX-CH-*` | Text-first two-line dialogue with speaker name, portrait and caption; signature sound has a caption descriptor in the Journal | `TC-NAR-004` |
+| Seal latch / stage complete | `SFX-RWD-008` / `010` | Seal medallion fills with check; results panel "Movement Complete", exact Motes and dust; no audio-only feedback | `TC-UI-012` |
+| Ensemble Coda Perch | `SFX-GP-029` + instrument layer | Coda card timer "12.0 s", perched instrument card, Perch halo, caption "Coda plays [instrument]" | `TC-CORE-017` |
+| Ambience | `SFX-AMB-001..008` | Caption shown on entering a region ("Lullaby Lane — paper breeze and distant chimes"); never puzzle-relevant | `TC-AUD-006` |
+
+**Sound-off test path:** set Master 0 (or mute shortcut) and play through `LVL-01-01 → LVL-01-04` (or the sample path `LVL-01-01`, `01-03`, `02-04`, `03-03`, `04-02`, both finales) without audio; all seals, Ensemble windows, hints and finale choice work through visuals and text. Sound-off does not disable captions or visual cues.
+
+## 4. Colourblind and high-contrast rules
+
+- **Default palette:** teal, brass, coral, plum, moss with distinct luminance and distinct shapes. Verb colours are `#2F7C98` Gust, `#6B4A8C` Resonance, `#B84F3A` Pulse, `#4F7A3A` Bloom; Affinity colours `#4F7A3A` Verdant, `#8A5A14` Clockwork, `#2F6F9E` Memory, `#B84F3A` Heart. Every icon has a unique silhouette, 3 px ink contour and a pattern so hue is redundant.
+- **Colourblind-safe toggle:** replaces Verb/Affinity fills with `#0072B2` Gust, `#CC79A7` Resonance, `#D55E00` Pulse, `#009E73` Bloom; improves lightness separation; shapes, patterns, labels and HUD text unchanged; preview live in Settings; persists globally.
+- **High Contrast toggle:** black `#000000` background, white `#FFFFFF` text and surfaces, focus `#FFD400`, Gust `#00E5FF`, warning `#FF6B6B`; removes gradients, gloss, grain and soft shadows; 3 px outlines; flat card frames; all text contrast ≥7:1. It never removes state icons, patterns, rings or text labels.
+- **Verification:** simulate protanopia, deuteranopia and tritanopia on every gameplay and key menu screenshot; a tester must identify all 4 Verbs and 4 Affinities from shape/icons alone; automated contrast checks cover every token pair used by TextMeshPro styles.
+
+## 5. Motion, photosensitivity and flashing
+
+- **Reduced Motion** removes the list in `A11Y-05`; replacements are static outlines, text labels (chain count, remaining seconds, "Cadence!"), crossfades of ≤150 ms, instant end poses, and unchanged audio/haptics. It does not remove necessary state changes; it makes them immediate and non-oscillating.
+- **Photosensitivity:** no sequence exceeds 3 flashes per second; no full-screen white flash; bright combo step 4 is small-area (`#FFC857`, ≤520 ms) and isolated by a quiet moment; no strobe in endings or region restoration. A luminance/flash analysis over `ANM-FX-001..012`, `ANM-SCR-*`, both endings and region restoration is a release gate.
+- **Screen shake:** only `6 px` on full Cadence and `2 px` on chain step 3, disabled entirely in Reduced Motion and Screen Shake Off; no shake on errors, dead echoes, hints, menus or failure-like events.
+- **Camera:** no camera rotation, no zoom punch except optional 400 ms slow zoom on stage complete (off in Reduced Motion); story shots use static or ≤20 px drift framing that cuts in Reduced Motion.
+- **Hover/ambient:** UI shimmer, button idle drift, gear turntables and map clouds pause when a modal is open, when Paused, on focus loss, and are off in Reduced Motion. Ambient layer motion stays ≤12 px/s in the play band.
+
+## 6. Input, text scaling, captions and screen reader details
+
+- **Keyboard-only:** Tab/Shift+Tab or arrows move focus, Enter/Space activate, Esc back, A/D or arrows move, W/S climb, Space or LMB hold Play (Assisted Aim on by default, Shift+A/D fine rotates aim), 1/2/3 switch, E interact, H hint, R rewind, T Reset (or tap in hold-free mode), J journal, Esc pause. No action requires a mouse.
+- **Gamepad-only:** left stick move/climb, right stick aim (or Assisted Aim), RT hold Play, LB/RB cycle or D-pad Left/Right direct slot, X interact, Y hint, D-pad Down rewind, D-pad Up Reset (press in hold-free mode), Start pause, View journal. All remappable; conflicts resolved with confirm; Pause binding cannot be removed from Esc/Start as an always-available rescue, and "Reset Defaults" is always reachable by keyboard/gamepad.
+- **Hold-free:** `CTRL-14` toggles Play between hold and press-to-start/press-to-stop; Reset becomes a press; no other hold actions exist. The HUD shows a small "Toggle" chip when active so state is visible.
+- **Captions:** subtitle box at bottom-center, 2 lines max at 100% (may expand upward at 150%), background `rgba(11,20,27,.78)`, text `#F4E6CC`, speaker name prefix, speaker-change colour bar plus speaker label; captions for non-speech cues (e.g., "[Coda chirps three bright notes]", "[soft window closes — try the sequence again]") are in the string table and never longer than two lines. No auto-advance timer; player controls progression.
+- **Text scaling:** CanvasScaler for layout + TextMeshPro font sizes scaled 100/125/150%; at 150% buttons grow vertically to keep labels, panels scroll, HUD instrument cards collapse to icon + short name + key label without hiding Breath or seal counts; no text is clipped or ellipsized on actionable labels. Minimum body size at 100% is 22 px at 1920×1080 (18 px caption minimum; captions never below 18 px; at 1280×720 the CanvasScaler keeps effective readability by scaling the canvas, tested at 720p).
+- **Screen reader:** Unity UI elements carry accessible names, roles (button, toggle, slider, list, heading) and values derived from localized strings; focus changes, toggle/slider changes, hint text, seal latch, stage complete and error dialogs are announced; dynamic HUD announcements are throttled to at most one per 0.5 s and never read every Breath tick. `SCR-SETTINGS-01` and `SCR-FINALE-01` are fully readable; a Windows Narrator pass is a beta gate (`TC-A11Y-013`).
+- **Pause/exit:** Esc opens Pause; focus loss auto-pauses; Back closes top popup; exiting with unsaved current-room work uses `SCR-CONFIRM-01`; no progress loss from a crash beyond the current room since the last Chord Seal.
+
+## 7. Localization
+
+- **Launch language:** **English (`en`)** only (`ASM-013`, DEC-015). Rationale: small-team scope and text-heavy narrative; English-first supports polish; all strings are externalised and pseudo-localisation-tested so later languages can be added without rework (`OQ-007`).
+- **String keys:** every UI label, button, tooltip, stage title, story beat, hint, caption, journal note and store string uses a unique key (`ui/...`, `level/LVL-..title`, `story/STB-###.a/.b`, `speaker/CH-..`, `hint/...`, `caption/...`, `end/...`). No text is baked into images, textures, meshes or videos. `AST-UI-028` logo and `AST-STORE-006` wordmark are the only approved baked lettering; localized title overlays use a keyed string above the logo where the wordmark is not appropriate.
+- **Fonts and glyphs:** Fraunces (display) and Atkinson Hyperlegible (body), both SIL Open Font License 1.1; fallback Georgia and Verdana; Latin Extended coverage for future European languages; font assets generated per style at 100/125/150% sizes; licence proofs in `release-legal.md` §5. No RTL language at launch; the UI layout uses anchored panels and mirrored-ready horizontal layouts, but RTL glyph shaping and full mirroring are **not** claimed.
+- **Text expansion:** allow **30–40%** expansion for body and button text; test with German-like long strings (pseudo-locale at 140% length) and 150% text together; buttons and cards grow/scroll without clipping; no stage title or hint text is truncated.
+- **Plurals, numbers, dates and time:** ICU-style plural strings via Unity Localization smart strings ("1 Echo Mote / 2 Echo Motes"); numbers use invariant digits with locale-aware grouping later; time durations use `mm:ss` in English, with a locale-aware pattern hook; no currency is shown (Echo Dust is a count, not money).
+- **Workflow:** extract/author keys in English → run missing-key scan and pseudo-localisation (140% length, accented placeholder glyphs) in CI → translation (future) → in-context QA at 100/125/150% on the layout matrix → store metadata localisation (future). Any new string without a key fails the string audit; any key without an English source fails the build.
+- **Content check:** English copy is warm, family-friendly, reading age 9+, no guilt, shame, panic or purchase pressure; the same content rules apply to every future language.
+
+## 8. Accessibility acceptance checklist
+
+- [x] Every accessibility item has a measurable acceptance criterion and a linked test case.
+- [x] A sound-off playthrough and a reduced-motion playthrough are in the test plan, with full six-stage/ending sound-off path.
+- [x] Colourblind variants, high-contrast option and photosensitivity review are specified with exact palettes and flash limits.
+- [x] Keyboard-only and gamepad-only flow, remapping, hold-free options, focus and screen-reader semantics are specified.
+- [x] Launch language, fonts, RTL status, expansion rule, plural/number handling and string-key workflow are specified.
+- [x] No text is baked into images (except the approved logo wordmark, with localized overlay keys).
+- [x] Settings contain independent sound, music, instrument, SFX, UI, voice, ambience, haptics, reduced-motion, high-contrast, colourblind, text-scale and hold-free controls.
+- [x] Targets, spacing and focus order are measured; one-hand play is N/A (PC/Deck); keyboard/gamepad alternatives are the equivalent.
+- [ ] Narrator pass, colourblind simulation review, flash analysis, 150% layout matrix, sound-off full playthrough and external accessibility review — **HOLD — pending build and review** (`OQ-011`).
+
+**Compliance note:** this file owns measurable accessibility and localisation rules. Screen layouts and token definitions are owned by `screens-and-ui.md`; animation/audio alternatives by `animation-audio.md`; tests by `test-notes.md`; policy source `POL-012` by `registers/policy-register.md`.

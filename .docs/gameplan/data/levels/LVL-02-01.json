@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-02-01",
+  "regionId": "REG-02",
+  "titleKey": "level/LVL-02-01.title",
+  "name": "First Beat",
+  "tier": "Tutorial",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 90,
+    "expectedMinutes": 9,
+    "teachingKey": "teach/pulse_clockwork_ore_cube"
+  },
+  "panels": 2,
+  "objects": [
+    {
+      "instanceId": "OC-1",
+      "objectId": "OBJ-017",
+      "pos": [
+        6.0,
+        0.0
+      ],
+      "verb": "Pulse",
+      "affinity": "Clockwork"
+    },
+    {
+      "instanceId": "PL-1",
+      "objectId": "OBJ-026",
+      "pos": [
+        9.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "GL-1",
+      "objectId": "OBJ-004",
+      "pos": [
+        24.0,
+        2.5
+      ],
+      "verb": "Pulse",
+      "affinity": "Clockwork",
+      "links": [
+        "GATE-7"
+      ]
+    },
+    {
+      "instanceId": "GATE-6",
+      "objectId": "OBJ-027",
+      "pos": [
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "GATE-7",
+      "objectId": "OBJ-027",
+      "pos": [
+        27.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        12.0,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        27.0,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        30.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "PARTS-CRATE",
+      "objectId": "OBJ-003",
+      "pos": [
+        2.2,
+        0.0
+      ],
+      "role": "parts-crate",
+      "unlocks": [
+        "BODY-DRUM",
+        "MAT-BRASS",
+        "CORE-MEMBRANE"
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-CUBE",
+      "pos": [
+        4.5,
+        0.0
+      ],
+      "covers": [
+        "OC-1"
+      ]
+    },
+    {
+      "padId": "P-GONG",
+      "pos": [
+        24.0,
+        0.0
+      ],
+      "covers": [
+        "GL-1"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "direct",
+      "links": [
+        "OC-1"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "direct",
+      "links": [
+        "GL-1"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      30.0,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-02-01.crown"
+  },
+  "echoMotes": [
+    [
+      1.0,
+      0.6
+    ],
+    [
+      14.0,
+      0.6
+    ],
+    [
+      26.5,
+      0.6
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-CUBE",
+      "targetInstanceId": "OC-1",
+      "action": "pulse",
+      "holdTicks": 1
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-CUBE",
+      "targetInstanceId": "OC-1",
+      "action": "pulse",
+      "holdTicks": 1
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-DRUM",
+        "core": "CORE-MEMBRANE",
+        "material": "MAT-BRASS"
+      },
+      "padId": "P-GONG",
+      "targetInstanceId": "GL-1",
+      "action": "pulse",
+      "holdTicks": 1
+    }
+  ],
+  "hints": {
+    "nudge": "Tap the drum twice to slide the ore cube onto the plate, then ring the gong.",
+    "point": "Craft the Brass Membrane Drum at the Parts Crate; play from P-CUBE twice, then from P-GONG.",
+    "plan": "1. Open the Parts Crate and craft the Brass Membrane Drum. 2. From P-CUBE, tap Pulse on Ore Cube. 3. After 0.5 s, tap Pulse again to slide it onto the plate. 4. From P-GONG, tap Pulse at the gong. 5. Reach the Crown."
+  },
+  "storyBeatIds": [
+    "STB-018",
+    "STB-019",
+    "STB-020"
+  ],
+  "musicId": "MUS-004",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": null,
+    "unlocksOnClear": [
+      "CORE-HAMMER",
+      "CORE-KETTLE"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Brass Membrane Drum"
+  ]
+}

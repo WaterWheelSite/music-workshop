@@ -1,0 +1,98 @@
+Music Workshop host validation log (design data only; Unity runtime HOLD)
+Generated: 2026-12-30
+
+== validate_package.py ==
+Music Workshop package validation
+====================================
+INFO: deliverables checked: 31 present/expected, 4 N/A files absent
+INFO: stage JSON checked: 10 files
+INFO: traceability rows: 161
+INFO: requirements: 34; tests: 127
+INFO: asset-engine generated prompt rows: 529; source-only rows: 175
+INFO: ASM IDs defined: 30
+INFO: DEC IDs defined: 24
+INFO: OQ IDs defined: 14
+INFO: RSK IDs defined: 20
+INFO: POL IDs defined: 12
+INFO: ETH IDs defined: 56
+INFO: DM IDs defined: 30
+INFO: deliverable manifest present
+
+PASS - 0 errors, 0 warning(s).
+Scope: design package, registers, stage design data and prompt coverage. Unity runtime tests, playtests and release sign-off remain HOLD.
+
+== validate_stage.py ==
+PASS LVL-01-01 (Tutorial / Story): 7 objects, 1 seals, 2 steps
+PASS LVL-01-02 (Easy / Story): 10 objects, 2 seals, 2 steps
+PASS LVL-01-03 (Easy / Story): 10 objects, 2 seals, 3 steps
+PASS LVL-01-04 (Medium / Finale): 12 objects, 3 seals, 4 steps
+PASS LVL-02-01 (Tutorial / Story): 9 objects, 2 seals, 3 steps
+PASS LVL-02-02 (Easy / Story): 7 objects, 2 seals, 3 steps
+PASS LVL-02-03 (Medium / Story): 8 objects, 2 seals, 4 steps
+PASS LVL-02-04 (Hard / Finale): 8 objects, 1 seals, 4 steps
+PASS LVL-03-03 (Hard / Finale): 11 objects, 2 seals, 4 steps
+PASS LVL-04-02 (Expert / Story): 14 objects, 3 seals, 8 steps
+
+10/10 stages valid.
+
+== replay_stage.py (summary) ==
+PASS LVL-01-01 - The Unlocked Door: seals S1=latched; crown reachable
+PASS LVL-01-02 - Kite Weather: seals S1=latched, S2=latched; crown reachable
+PASS LVL-01-03 - The Sleepy Orchard: seals S1=latched, S2=latched; crown reachable
+PASS LVL-01-04 - The Laughing Round: seals S1=latched, S2=latched, S3=latched; crown reachable
+PASS LVL-02-01 - First Beat: seals S1=latched, S2=latched; crown reachable
+PASS LVL-02-02 - Strings in the Dust: seals S1=latched, S2=latched; crown reachable
+PASS LVL-02-03 - The Heartlift: seals S1=latched, S2=latched; crown reachable
+PASS LVL-02-04 - The Steady Hammer: seals S1=latched; crown reachable
+PASS LVL-03-03 - The Unheard Bridge: seals S1=latched, S2=latched; crown reachable
+PASS LVL-04-02 - The Last Score: seals S1=latched, S2=latched, S3=latched; crown reachable
+Host canonical replay: 10/10 stages COMPLETE (design-data check; Unity runtime replay HOLD).
+
+== economy_sim.py ==
+{
+  "seed": 20261230,
+  "runs_per_policy": 10000,
+  "total_sources": 2080,
+  "total_sinks": 1920,
+  "surplus_when_all_collected_and_all_bought": 160,
+  "core_path_dust_required": 0,
+  "cohorts": {
+    "saver": {
+      "runs": 10000,
+      "min_ending_balance": 1440,
+      "median_ending_balance": 1580.0,
+      "max_ending_balance": 1720,
+      "negative_balance_events": 0,
+      "blocked_stages": 0,
+      "avg_motes": 28.02,
+      "avg_studies": 0,
+      "avg_tunes": 0,
+      "avg_cosmetics": 0
+    },
+    "completionist": {
+      "runs": 10000,
+      "min_ending_balance": 160,
+      "median_ending_balance": 160.0,
+      "max_ending_balance": 160,
+      "negative_balance_events": 0,
+      "blocked_stages": 0,
+      "avg_motes": 42,
+      "avg_studies": 6,
+      "avg_tunes": 72,
+      "avg_cosmetics": 6
+    },
+    "casual": {
+      "runs": 10000,
+      "min_ending_balance": 1100,
+      "median_ending_balance": 1550.0,
+      "max_ending_balance": 1900,
+      "negative_balance_events": 0,
+      "blocked_stages": 0,
+      "avg_motes": 21.03,
+      "avg_studies": 4.2,
+      "avg_tunes": 4.56,
+      "avg_cosmetics": 1.8
+    }
+  },
+  "pass": true
+}

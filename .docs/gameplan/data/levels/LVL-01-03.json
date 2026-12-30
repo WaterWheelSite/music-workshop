@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-01-03",
+  "regionId": "REG-01",
+  "titleKey": "level/LVL-01-03.title",
+  "name": "The Sleepy Orchard",
+  "tier": "Easy",
+  "type": "Story",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 85,
+    "expectedMinutes": 11,
+    "teachingKey": "teach/bloom_memory_first_ensemble"
+  },
+  "panels": 2,
+  "objects": [
+    {
+      "instanceId": "SB-A",
+      "objectId": "OBJ-007",
+      "pos": [
+        8.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "FP-S",
+      "objectId": "OBJ-022",
+      "pos": [
+        13.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Memory",
+      "links": [
+        "G1"
+      ]
+    },
+    {
+      "instanceId": "FP-G",
+      "objectId": "OBJ-022",
+      "pos": [
+        24.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Memory",
+      "links": [
+        "GATE-3"
+      ]
+    },
+    {
+      "instanceId": "FP-OPT",
+      "objectId": "OBJ-022",
+      "pos": [
+        23.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Memory"
+    },
+    {
+      "instanceId": "GATE-3",
+      "objectId": "OBJ-027",
+      "pos": [
+        26.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "PLAQUE-1",
+      "objectId": "OBJ-003",
+      "pos": [
+        5.5,
+        1.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        15.0,
+        3.2
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        26.0,
+        3.2
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        29.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "FIELD-BENCH",
+      "objectId": "OBJ-003",
+      "pos": [
+        3.0,
+        0.0
+      ],
+      "role": "field-bench",
+      "unlocks": [
+        "BODY-PIANO",
+        "MAT-QUARTZ",
+        "CORE-CHIME"
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-G",
+      "pos": [
+        4.0,
+        0.0
+      ],
+      "covers": [
+        "SB-A"
+      ]
+    },
+    {
+      "padId": "P-B1",
+      "pos": [
+        11.0,
+        0.0
+      ],
+      "covers": [
+        "FP-S"
+      ]
+    },
+    {
+      "padId": "P-B2",
+      "pos": [
+        24.0,
+        0.0
+      ],
+      "covers": [
+        "FP-G"
+      ]
+    },
+    {
+      "padId": "P-OPT",
+      "pos": [
+        21.0,
+        0.0
+      ],
+      "covers": [
+        "FP-OPT"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "FP-S",
+        "SB-A"
+      ],
+      "windowTicks": 160,
+      "links": [
+        "FP-S",
+        "SB-A"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "direct",
+      "links": [
+        "FP-G"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      29.0,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-01-03.crown"
+  },
+  "echoMotes": [
+    [
+      6.0,
+      0.6
+    ],
+    [
+      8.0,
+      1.0
+    ],
+    [
+      25.0,
+      5.6
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-B1",
+      "targetInstanceId": "FP-S",
+      "action": "bloom",
+      "holdTicks": 10
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-REED",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-G",
+      "targetInstanceId": "SB-A",
+      "action": "gust",
+      "holdTicks": 14
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-B2",
+      "targetInstanceId": "FP-G",
+      "action": "bloom",
+      "holdTicks": 10
+    }
+  ],
+  "hints": {
+    "nudge": "Bloom the forgotten stage with Lumen Quartz, then wake the Sleepbell before the shared ring closes.",
+    "point": "Craft a Lumen Quartz Chime Piano at the Field Bench; use it at P-B1 and P-B2, and the flute at P-G.",
+    "plan": "1. Craft the Lumen Quartz Chime Piano at the Field Bench. 2. From P-B1, Bloom the Forgotten Stage. 3. Switch to the flute, run to P-G and wake Sleepbell A within 8.0 s. 4. From P-B2, Bloom the orchard gate arch. 5. Reach the Crown."
+  },
+  "storyBeatIds": [
+    "STB-010",
+    "STB-011",
+    "STB-012"
+  ],
+  "musicId": "MUS-003",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 0,
+    "voiceId": null,
+    "unlocksOnClear": [
+      "CORE-ARPEGGIO",
+      "ACC-SUSTAINER"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Whistlewood Reed Flute",
+    "Lumen Quartz Chime Piano"
+  ]
+}

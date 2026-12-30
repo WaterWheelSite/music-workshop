@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "music-stage/1",
+  "id": "LVL-01-04",
+  "regionId": "REG-01",
+  "titleKey": "level/LVL-01-04.title",
+  "name": "The Laughing Round",
+  "tier": "Medium",
+  "type": "Finale",
+  "contentRevision": "1.0.0",
+  "target": {
+    "firstTryPct": 75,
+    "expectedMinutes": 14,
+    "teachingKey": "teach/two_instrument_chain"
+  },
+  "panels": 3,
+  "objects": [
+    {
+      "instanceId": "GK-1",
+      "objectId": "OBJ-008",
+      "pos": [
+        8.0,
+        4.2
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "SB-F",
+      "objectId": "OBJ-007",
+      "pos": [
+        20.0,
+        0.0
+      ],
+      "verb": "Gust",
+      "affinity": "Verdant"
+    },
+    {
+      "instanceId": "FP-F",
+      "objectId": "OBJ-022",
+      "pos": [
+        25.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Memory"
+    },
+    {
+      "instanceId": "FP-B",
+      "objectId": "OBJ-022",
+      "pos": [
+        37.0,
+        2.0
+      ],
+      "verb": "Bloom",
+      "affinity": "Memory"
+    },
+    {
+      "instanceId": "GATE-4",
+      "objectId": "OBJ-027",
+      "pos": [
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "GATE-5",
+      "objectId": "OBJ-027",
+      "pos": [
+        30.0,
+        0.0
+      ]
+    },
+    {
+      "instanceId": "PLAQUE-1",
+      "objectId": "OBJ-003",
+      "pos": [
+        8.0,
+        1.6
+      ]
+    },
+    {
+      "instanceId": "TOBIN",
+      "objectId": "OBJ-003",
+      "pos": [
+        40.5,
+        0.0
+      ],
+      "role": "npc-tobin"
+    },
+    {
+      "instanceId": "SEAL-S1",
+      "objectId": "OBJ-005",
+      "pos": [
+        12.0,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S2",
+      "objectId": "OBJ-005",
+      "pos": [
+        30.0,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "SEAL-S3",
+      "objectId": "OBJ-005",
+      "pos": [
+        39.0,
+        2.8
+      ]
+    },
+    {
+      "instanceId": "CROWN",
+      "objectId": "OBJ-006",
+      "pos": [
+        42.0,
+        0.0
+      ]
+    }
+  ],
+  "playPads": [
+    {
+      "padId": "P-K",
+      "pos": [
+        8.0,
+        0.0
+      ],
+      "covers": [
+        "GK-1"
+      ]
+    },
+    {
+      "padId": "P-B",
+      "pos": [
+        23.0,
+        0.0
+      ],
+      "covers": [
+        "FP-F"
+      ]
+    },
+    {
+      "padId": "P-G",
+      "pos": [
+        16.5,
+        0.0
+      ],
+      "covers": [
+        "SB-F"
+      ]
+    },
+    {
+      "padId": "P-BB",
+      "pos": [
+        37.0,
+        0.0
+      ],
+      "covers": [
+        "FP-B"
+      ]
+    }
+  ],
+  "seals": [
+    {
+      "sealId": "S1",
+      "instanceId": "SEAL-S1",
+      "linkMode": "direct",
+      "links": [
+        "GK-1"
+      ]
+    },
+    {
+      "sealId": "S2",
+      "instanceId": "SEAL-S2",
+      "linkMode": "ensemble",
+      "memberIds": [
+        "FP-F",
+        "SB-F"
+      ],
+      "windowTicks": 200,
+      "links": [
+        "FP-F",
+        "SB-F"
+      ]
+    },
+    {
+      "sealId": "S3",
+      "instanceId": "SEAL-S3",
+      "linkMode": "direct",
+      "links": [
+        "FP-B"
+      ]
+    }
+  ],
+  "crown": {
+    "instanceId": "CROWN",
+    "objectId": "OBJ-006",
+    "pos": [
+      42.0,
+      0.0
+    ],
+    "interactTicks": 5,
+    "labelKey": "level/LVL-01-04.crown"
+  },
+  "echoMotes": [
+    [
+      3.0,
+      0.6
+    ],
+    [
+      20.0,
+      1.0
+    ],
+    [
+      25.0,
+      2.6
+    ]
+  ],
+  "solutionSteps": [
+    {
+      "step": 1,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-BELLOWS",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-K",
+      "targetInstanceId": "GK-1",
+      "action": "gust",
+      "holdTicks": 14
+    },
+    {
+      "step": 2,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-B",
+      "targetInstanceId": "FP-F",
+      "action": "bloom",
+      "holdTicks": 10
+    },
+    {
+      "step": 3,
+      "instrument": {
+        "body": "BODY-FLUTE",
+        "core": "CORE-BELLOWS",
+        "material": "MAT-WOOD"
+      },
+      "padId": "P-G",
+      "targetInstanceId": "SB-F",
+      "action": "gust",
+      "holdTicks": 14
+    },
+    {
+      "step": 4,
+      "instrument": {
+        "body": "BODY-PIANO",
+        "core": "CORE-CHIME",
+        "material": "MAT-QUARTZ"
+      },
+      "padId": "P-BB",
+      "targetInstanceId": "FP-B",
+      "action": "bloom",
+      "holdTicks": 10
+    }
+  ],
+  "hints": {
+    "nudge": "Kite first, then bloom the stage and wake the Sleepbell inside the shared ring, then bloom the bells.",
+    "point": "Use the Bellows flute at P-K and P-G, and the Crystal Piano at P-B and P-BB.",
+    "plan": "1. From P-K, hold Gust on Glider Kite 1. 2. From P-B, Bloom the Forgotten Stage. 3. Switch to the flute, run to P-G and wake Sleepbell F within 10.0 s. 4. From P-BB, Bloom the Forgotten Bells. 5. Interact with Tobin at the Maypole and enter the Crown."
+  },
+  "storyBeatIds": [
+    "STB-013",
+    "STB-014",
+    "STB-015",
+    "STB-016",
+    "STB-017"
+  ],
+  "musicId": "MUS-003",
+  "ambientState": "Still",
+  "rewards": {
+    "firstClearDust": 80,
+    "regionBonusDust": 60,
+    "voiceId": "VOICE-01",
+    "unlocksOnClear": [
+      "CORE-DULCIMER",
+      "ACC-TUNER"
+    ]
+  },
+  "accessibility": {
+    "soundOffSolution": true,
+    "reducedMotionSolution": true,
+    "largeTextSafe": true
+  },
+  "loadoutSuggestion": [
+    "Whistlewood Bellows Flute",
+    "Lumen Quartz Chime Piano"
+  ]
+}
